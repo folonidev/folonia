@@ -1,0 +1,93 @@
+const origin = "https://example.github.io";
+Deno.env.set("ALLOWED_ORIGINS", origin);
+Deno.env.set("SUPABASE_URL", "https://example.supabase.co");
+Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "fake-backend");
+Deno.env.set("SESSION_KEY", btoa("a".repeat(32)));
+const { handler } = await import("../supabase/functions/folonia/handler.ts");
+function assert(ok: unknown) {
+  if (!ok) throw new Error("Expectation failed");
+}
+function call(
+  action: string,
+  session = "",
+  body = {},
+  ticket?: string,
+  source = origin,
+) {
+  const headers = new Headers({
+    origin: source,
+    "content-type": "application/json",
+  });
+  if (session) headers.set("Authorization", "Bearer " + session);
+  return handler(
+    new Request(origin, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ action, body, ticket }),
+    }),
+  );
+}
+Deno.test("User binding, guest isolation, key validation and replacement", async () => {
+  const saved = new Map<string, string>();
+  const original = globalThis.fetch;
+  // deno-lint-ignore require-await
+  globalThis.fetch = async (target, options) => {
+    const path = String(target);
+    const headers = new Headers(options?.headers);
+    if (path.endsWith("/user")) {
+      const id = headers.get("Authorization")?.split(" ")[1];
+      if (id !== "one" && id !== "two") {
+        return new Response(null, { status: 401 });
+      }
+      return Response.json({ id, app_metadata: { providers: ["google"] } });
+    }
+    if (path.endsWith("/auth_tokens")) {
+      const key = headers.get("x-goog-api-key");
+      if (!key || key.startsWith("invalid")) {
+        return new Response(null, { status: 403 });
+      }
+      return Response.json({ name: "temporary" });
+    }
+    assert(path.endsWith("/folonia_account"));
+    assert(headers.get("Authorization") === "Bearer fake-backend");
+    const { operation, account_id: id, payload } = JSON.parse(
+      String(options?.body),
+    );
+    if (operation === "store") saved.set(id, payload.value);
+    if (operation === "remove") saved.delete(id);
+    if (operation === "resolve") return Response.json({ value: saved.get(id) });
+    return Response.json({ suffix: saved.get(id)?.slice(-4) });
+  };
+  try {
+    const key = "example_key_1234";
+    assert((await call("read")).status === 401);
+    assert((await call("read", "fake")).status === 401);
+    assert(
+      (await call("read", "one", {}, undefined, "https://other.test"))
+        .status === 403,
+    );
+    assert((await call("key", "", { key, save: true })).status === 401);
+    assert(
+      (await call("key", "one", { key, save: true, account_id: "two" })).ok,
+    );
+    assert(saved.get("one") === key && !saved.has("two"));
+    assert(
+      !(await call("key", "one", { key: "invalid_new_key", save: true })).ok,
+    );
+    assert(saved.get("one") === key);
+    const res = await call("read", "one");
+    assert((await res.text()) === '{"suffix":"1234"}');
+    assert(!(await call("resolve", "one")).ok);
+    assert(
+      (await call("key", "one", { key: "example_key_7890", save: true })).ok,
+    );
+    assert(saved.get("one") === "example_key_7890");
+    const guest = await (await call("key", "", { key, save: false })).json();
+    assert(guest.ticket && !JSON.stringify(guest).includes(key));
+    assert((await call("start", "", { voice: "Kore" }, guest.ticket)).ok);
+    assert(!(await call("start", "two", { voice: "Kore" }, guest.ticket)).ok);
+    assert((await call("remove", "one")).ok && !saved.size);
+  } finally {
+    globalThis.fetch = original;
+  }
+});

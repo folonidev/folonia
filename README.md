@@ -1,0 +1,194 @@
+# FolonIA 🎙️
+
+**[🇧🇷 Português (Brasil)](#pt-br) · [🇺🇸 English](#english)**
+
+<a id="pt-br"></a>
+
+## Sua professora de inglês com IA
+
+[🚀 Começar no PC](#rodar-no-pc) · [📱 Continuar no celular](docs/pt-BR.md#continuar-no-celular) · [💡 Sugerir melhorias](CONTRIBUTING.md)
+
+Oi! Eu sou o **Gabriel Foloni** 👋
+
+Criei a **FolonIA** pra ajudar a democratizar o ensino de inglês. Quero que mais gente consiga praticar conversação de um jeito simples, gastando o mínimo possível.
+
+Tudo começou com uma vontade minha. Eu queria ter com quem conversar em inglês sempre que sobrasse um tempinho, sem precisar assinar mais um aplicativo. Queria poder ensaiar uma entrevista de emprego num dia, conversar sobre uma série no outro e ter alguém que lembrasse daquela palavra que eu sempre esqueço. 😅
+
+Foi assim que comecei a construir a professora de inglês que eu queria ter. E resolvi abrir o código pra você também poder estudar do seu jeito.
+
+E o nome? Meu sobrenome é **Foloni**. Juntei com **IA** e deixei o “i” trabalhar em dois empregos. 😄
+
+### O que preciso pra começar?
+
+- **Uma conta Google** pra criar sua [chave do Gemini no Google AI Studio](https://aistudio.google.com/apikey).
+- **Um navegador com internet e microfone** no computador ou celular. Fones ajudam a evitar eco.
+- **Acesso à FolonIA.** Se alguém já te passou o endereço de uma instalação confiável, é só abrir. Quer rodar no seu computador? [Veja como](#rodar-no-pc).
+
+**Quanto custa?** A FolonIA é de código aberto e não cobra assinatura. O Google oferece uma faixa gratuita para alguns modelos, com limites de uso. Se você usa um projeto com faturamento ativo, as conversas e revisões podem gerar cobranças. Confira os [limites do seu projeto](https://aistudio.google.com/rate-limit) e os [preços do Gemini](https://ai.google.dev/gemini-api/docs/pricing).
+
+### 🔑 Nunca usei uma chave de API. É seguro?
+
+A chave é um código que permite à FolonIA usar o Gemini com a cota do seu projeto. **Você não precisa digitar sua senha do Google na FolonIA.** Quem tiver sua chave pode consumir sua cota, então guarde esse código com cuidado.
+
+1. Entre no [Google AI Studio](https://aistudio.google.com/apikey) e clique em **Criar chave de API**. Se o Google pedir, escolha ou crie um projeto.
+2. Copie a chave e cole em **Ajustes → Conectar Gemini**. Clique em **Validar chave**.
+3. Se preferir experimentar primeiro, deixe **Salvar chave na minha conta** desmarcado. Você pode até testar as vozes em **Ouvir voz** antes de informar a chave.
+
+Quando o login está disponível, você pode optar por guardar a chave criptografada no Supabase Vault e usá-la em outros dispositivos. Dá pra trocar ou remover a chave em **Ajustes**. Se ela aparecer em um print ou repositório público, revogue-a no AI Studio e crie outra. [Guia de chaves do Google](https://ai.google.dev/gemini-api/docs/api-key).
+
+> **Privacidade em poucas palavras**  
+> Use uma instalação em que você confia. O servidor processa a chave para conectar você ao Gemini. O áudio vai diretamente ao Google e a FolonIA não guarda gravações. Ela salva a transcrição no histórico e envia trechos ao Gemini para a revisão. Evite contar informações confidenciais, principalmente ao simular entrevistas.
+
+### Bora falar inglês?
+
+Imagine que amanhã você tem uma entrevista em inglês. Abra **Estudar → Preparar entrevista**, informe a vaga e escolha **RH**, **Comportamental** ou **Técnica**. A FolonIA faz uma pergunta por vez e usa suas respostas pra conduzir a conversa.
+
+> **FolonIA** — Can you tell me about a problem you solved at work?  
+> **Você** — Sure! Last week, I had to…
+
+Travou? Experimente dizer *“Could you ask that in a simpler way?”* Pedir ajuda em inglês também é praticar. 😉
+
+Clique em **Encerrar** pra salvar a conversa e receber sugestões em português. Depois, em **Exercícios**, você pode rever as palavras da aula e escolher entre três significados do mesmo tema.
+
+| Hoje eu quero… | Onde começar |
+| --- | --- |
+| Descobrir meu nível | **Fazer avaliação** estima seu nível de A1 a C2. |
+| Perder a vergonha de falar | **Conversa livre** sobre um assunto que você curte. |
+| Me virar numa viagem | **Simulação** de aeroporto, hotel, restaurante e outras situações. |
+| Ter um roteiro de estudo | **Aula guiada**, **Gramática** ou **Vocabulário**. |
+| Treinar a fala | **Pronúncia** com frases pra ouvir e repetir. |
+
+A IA pode errar. A estimativa de nível e os comentários sobre pronúncia servem pra orientar seus estudos.
+
+![Tela da FolonIA com o avatar, o perfil e a escolha de voz](docs/start.png)
+
+[🌙 Prefere estudar à noite? Veja o tema escuro.](docs/dark.png)
+
+### Comecei no PC. Posso continuar no celular?
+
+Sim, se a instalação tiver **Continuar com Google**. Entre com a mesma conta nos dois aparelhos. Encerre a aula no primeiro e use **Ajustes → Sincronizar** no segundo. O progresso acompanha você. Uma conversa ainda em andamento fica no aparelho em que começou.
+
+Como visitante, seu progresso fica vinculado àquele navegador. Antes de limpar os dados do site, use **Ajustes → Exportar dados**. Se decidir entrar com Google depois, escolha **Copiar progresso de visitante** no aparelho original enquanto a conta estiver vazia.
+
+<a id="rodar-no-pc"></a>
+
+### 💻 Quero rodar no meu computador
+
+Clique no botão verde **Code → Download ZIP** e extraia a pasta. Instale o [uv](https://docs.astral.sh/uv/) e abra a pasta no VS Code com as extensões **Python** e **Python Debugger**. Aperte **F5**. A primeira inicialização baixa as dependências.
+
+Se preferir o terminal, rode estes comandos na pasta do projeto:
+
+```sh
+uv sync --locked
+uv run uvicorn main:app --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+Abra [http://127.0.0.1:8000](http://127.0.0.1:8000), salve seu perfil e conecte o Gemini. Pra estudar localmente, você não precisa configurar o Supabase.
+
+[Guia em português](docs/pt-BR.md) · [Publicar e ativar login Google](docs/supabase.md) · [Licença MIT](LICENSE)
+
+---
+
+<a id="english"></a>
+
+## Your AI English teacher
+
+[🇧🇷 Ler em português](#pt-br) · [🚀 Get started](#run-locally) · [💡 Contribute](CONTRIBUTING.md)
+
+Hi! I’m **Gabriel Foloni** 👋
+
+I built **FolonIA** to make learning English more accessible. I want more people to have a simple, affordable way to practice speaking English.
+
+It started with something I wanted for myself. I wanted someone to speak English with whenever I had a few minutes to spare, without paying for yet another app subscription. Someone I could rehearse a job interview with one day, chat with about a TV show the next, and count on to remember that one word I always forget. 😅
+
+So I started building the English teacher I wished I had. Then I decided to open-source the project so you could learn your way, too.
+
+The name comes from my last name, **Foloni**, and **IA**, the Portuguese abbreviation for AI. The “i” gets to work two jobs. 😄
+
+### What do I need?
+
+- **A Google account** to create your [Gemini API key in Google AI Studio](https://aistudio.google.com/apikey).
+- **A browser, an internet connection and a microphone** on your computer or phone. Headphones help prevent echo.
+- **Access to FolonIA.** Open a trusted installation or [run it on your computer](#run-locally).
+
+The interface and lesson feedback are in Brazilian Portuguese. You’ll practice speaking English. The labels below match what you’ll see on screen.
+
+**What does it cost?** FolonIA is open source and has no subscription fee. Google offers limited free usage for some models. If billing is enabled on your project, conversations and reviews may incur charges. Check your [project limits](https://aistudio.google.com/rate-limit) and [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing).
+
+### 🔑 My first API key. What should I know?
+
+An API key is a code that lets FolonIA use Gemini through your Google project. **You never need to type your Google password into FolonIA.** Anyone with your key could use your quota, so keep it private.
+
+1. Open [Google AI Studio](https://aistudio.google.com/apikey) and select **Create API key**. Choose or create a project if prompted.
+2. Paste the key into **Ajustes → Conectar Gemini** and select **Validar chave**.
+3. To try it out first, leave **Salvar chave na minha conta** unchecked. You can even preview the voices with **Ouvir voz** before entering a key.
+
+When sign-in is available, you can opt to save your encrypted key in Supabase Vault for use across devices. Replace or remove it under **Ajustes**. If you accidentally share it in a screenshot or a public repository, revoke it in AI Studio and create a new one. [Google’s API key guide](https://ai.google.dev/gemini-api/docs/api-key).
+
+> **A quick privacy note**  
+> Use an installation you trust. Its server processes your key to connect you to Gemini. Audio goes directly to Google. FolonIA keeps no audio recordings. It saves the transcript in your history and sends excerpts to Gemini for review. Leave out confidential details, especially during mock interviews.
+
+### Let’s get talking
+
+Imagine you have a job interview in English tomorrow. Open **Estudar → Preparar entrevista**, enter the role and choose **RH** (HR), **Comportamental** (behavioral) or **Técnica** (technical). FolonIA asks one question at a time and follows up on your answers.
+
+> **FolonIA** — Can you tell me about a problem you solved at work?  
+> **You** — Sure! Last week, I had to…
+
+Stuck? Try saying *“Could you ask that in a simpler way?”* Asking for help in English counts as practice, too. 😉
+
+Select **Encerrar** to save the conversation and get feedback in Portuguese. Later, visit **Exercícios** to review words from the lesson by picking the right meaning from three related options.
+
+| Today I want to… | Where to start |
+| --- | --- |
+| Find my level | **Fazer avaliação** gives you an estimate from A1 to C2. |
+| Get comfortable speaking | **Conversa livre** lets you chat about something you enjoy. |
+| Get ready for a trip | **Simulação** lets you practice at an airport, hotel or restaurant. |
+| Follow a study plan | Try **Aula guiada**, **Gramática** or **Vocabulário**. |
+| Work on pronunciation | **Pronúncia** gives you phrases to listen to and repeat. |
+
+AI can make mistakes. Use the level estimate and pronunciation feedback as study guidance.
+
+[See the light theme](docs/start.png) · [See the dark theme](docs/dark.png)
+
+### Can I start on my computer and continue on my phone?
+
+Yes, when **Continuar com Google** is available. Sign in with the same account on both devices. End your lesson on the first device and select **Ajustes → Sincronizar** on the second. Your progress comes with you. An ongoing call stays on the device where it started.
+
+Guest progress is tied to your browser. Before clearing site data, select **Ajustes → Exportar dados**. If you decide to sign in later, choose **Copiar progresso de visitante** on the original device while your account is still empty.
+
+<a id="run-locally"></a>
+
+### 💻 Run it on your computer
+
+Choose **Code → Download ZIP** and extract the folder. Install [uv](https://docs.astral.sh/uv/) and open the folder in VS Code with the **Python** and **Python Debugger** extensions. Press **F5**. The first launch downloads the dependencies.
+
+If you prefer the terminal, run these commands in the project folder:
+
+```sh
+uv sync --locked
+uv run uvicorn main:app --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000), save your profile and connect Gemini. You can study locally without setting up Supabase.
+
+<details>
+<summary>For contributors and self-hosters</summary>
+
+Python 3.12+ is required. See [architecture and deployment](docs/architecture.md), [Google login and GitHub Pages setup in Portuguese](docs/supabase.md) and the [configuration example](.env.example). Keep your own Gemini key out of shared installations. Set ORIGIN to the exact browser origin without a trailing slash.
+
+```sh
+uv run ruff check .
+uv run ruff format --check .
+uv run python -m pytest
+uv run python tests/browser.py
+uv run python -m tests.cloud_browser
+deno test --allow-env --allow-read tests/edge_test.ts tests/migration_test.js
+uv run tailwindcss -i theme.css -o static/style.css --minify
+```
+
+Browser tests use Chrome with virtual audio and mocked services. No real API key is needed. Compiled CSS is tracked. Bump the cache version in static/sw.js after changing frontend assets.
+
+</details>
+
+[MIT License](LICENSE) · [🇧🇷 Voltar ao início](#pt-br)

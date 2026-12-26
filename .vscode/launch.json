@@ -1,0 +1,11 @@
+{
+ "version":"0.2.0",
+ "configurations":[{
+ "name":"FolonIA • Iniciar localmente",
+ "type":"debugpy","request":"launch","module":"uvicorn",
+ "cwd":"${workspaceFolder}","python":"${workspaceFolder}/.venv/bin/python",
+ "windows":{"python":"${workspaceFolder}\\.venv\\Scripts\\python.exe"},
+ "args":["main:app","--host","127.0.0.1","--port","8000","--no-access-log","--no-use-colors"],
+ "preLaunchTask":"uv sync","console":"internalConsole",
+ "serverReadyAction":{"pattern":"Uvicorn running on (http://[^ ]+)","action":"openExternally","uriFormat":"%s"}
+ }]}

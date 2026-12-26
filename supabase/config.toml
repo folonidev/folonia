@@ -1,0 +1,6 @@
+project_id = "folonia"
+
+[functions.folonia]
+# Public guest operations require a user-provided key. Account operations
+# authenticate the access token with Supabase Auth inside the handler.
+verify_jwt = false

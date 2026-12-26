@@ -1,0 +1,22 @@
+name: Check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run python -m pytest
+      - run: uv run python tests/browser.py
+      - run: uv run python -m tests.cloud_browser
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: deno check supabase/functions/folonia/index.ts
+      - run: deno test --allow-read --allow-env tests/edge_test.ts tests/migration_test.js
+      - run: deno lint supabase/functions/folonia tests/edge_test.ts

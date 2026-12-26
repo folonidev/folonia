@@ -1,0 +1,17 @@
+.venv/
+.env*
+!.env.example
+*.db*
+__pycache__/
+.*cache/
+/dist/
+supabase/.temp/
+supabase/.branches/
+.aws/
+.agents/
+.codex/
+*.sqlite*
+*.pem
+*.key
+*.log
+folonia*.json

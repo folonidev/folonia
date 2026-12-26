@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+{% if cloud_url %}<meta name="supabase-url" content="{{ cloud_url }}">
+<meta name="supabase-key" content="{{ public_key }}">
+{% if deployment == "pages" %}<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' wss://generativelanguage.googleapis.com {{ cloud_url }}; base-uri 'none'; object-src 'none'"><meta name="referrer" content="no-referrer">{% endif %}
+<meta name="deployment" content="{{ deployment }}">{% endif %}
+<title>FolonIA · Sua professora de inglês com IA</title>
+<meta name="theme-color" content="#faf8ff">
+<script src="./static/theme.js"></script>
+<link rel="manifest" href="./static/manifest.webmanifest">
+<link rel="icon" href="./static/folonia.svg">
+<link rel="stylesheet" href="./static/style.css">
+<script type="module" src="./static/app.js"></script>
+</head>
+<body>
+<header class="flex items-center justify-between flex-wrap gap-3">
+<strong class="brand flex items-center gap-2"><img width="40" alt="" src="./static/folonia.svg"><span>Folon<b>IA</b><span class="tagline">Sua professora de inglês com IA</span></span></strong>
+<nav class="flex flex-wrap" hidden>
+{% for id,label in [('home','Início'),('modes','Estudar'),('history','Histórico'),('words','Vocabulário'),('practice','Exercícios'),('progress','Evolução'),('settings','Ajustes')] %}
+<button data-page="{{id}}">{{label}}</button>{% endfor %}
+</nav>
+<button id="theme"><span class="to-dark">☾ <span>Tema escuro</span></span><span class="to-light">☀ <span>Tema claro</span></span></button>
+</header>
+<div id="notice" role="status" hidden></div>
+<main class="mx-auto max-w-4xl px-5 py-10">
+<section id="settings" hidden>
+<div id="account" hidden>
+<div><strong id="identity">Perfil de visitante</strong><p id="syncInfo"></p></div>
+<div>
+<button class="primary" id="login">Continuar com Google</button>
+<button id="guest">Continuar como visitante</button>
+<button hidden id="migrate">Copiar progresso de visitante</button>
+<button hidden id="sync">Sincronizar</button>
+<button hidden id="logout">Sair</button>
+</div></div>
+<div class="grid md:grid-cols-2 gap-8 items-center">
+<div class="hero"><small>FOLONIA / ENGLISH STUDIO</small><h1>Seu inglês<br><span>ganha voz.</span></h1><p>Converse em inglês no seu ritmo e receba dicas a cada aula.</p>
+{% with location='settings' %}{% include 'avatar.html' %}{% endwith %}
+<p>Use fones e permita o microfone. A IA precisa de internet. O áudio vai ao Google. <span id="privacy">A transcrição fica no servidor local.</span></p></div>
+<div><form id="profile">
+<h2>Seu perfil</h2>
+<label>Como podemos chamar você?<input required name="name" maxlength="50" placeholder="Seu nome"></label>
+<label>Objetivo<input name="goal" maxlength="300" placeholder="Ex. Trabalhar no exterior"></label>
+<label>Nível inicial · faça a avaliação depois<select name="level">
+{% for l in ['Iniciante','Básico','Intermediário','Intermediário avançado','Avançado','Proficiente'] %}
+{% set code = ['A1','A2','B1','B2','C1','C2'][loop.index0] %}<option value="{{code}}">{{code}} · {{l}}</option>{% endfor %}
+</select></label>
+<div class="grid grid-cols-2 gap-3"><label>Voz<select name="voice">{% for v in ['Kore','Aoede','Puck','Charon'] %}<option>{{v}}</option>{% endfor %}</select></label>
+<label>Correções<select name="corrections"><option value="Após">Após a aula</option><option value="Durante">Durante a aula</option></select></label></div>
+<div class="flex items-center gap-2">
+<button id="preview" type="button" class="card">▶ Ouvir voz</button>
+<span id="previewStatus" role="status" class="text-sm"></span>
+</div>
+<p class="text-sm">Amostras em MP3 da FolonIA. Ouça sem usar sua chave ou cota do Gemini.</p>
+<button class="primary">Salvar perfil →</button></form>
+<form id="keyForm"><h2>Conectar Gemini</h2>
+<a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Obter chave no Google AI Studio ↗</a>
+<label>Chave de API<input type="password" required autocomplete="off" maxlength="256" placeholder="Cole para conectar ou trocar"></label>
+<label id="saveOption" hidden><input type="checkbox" id="saveKey"> Salvar chave na minha conta</label>
+<p id="saveHint" class="text-sm" hidden>Ao marcar, a nova chave substitui a anterior após validação e fica disponível nos seus dispositivos. Desmarcada, vale só nesta aba por até uma hora.</p>
+<p id="keyStatus"></p><button class="primary" id="validateKey">Validar chave</button><button type="button" id="remove">Remover</button></form>
+</div></div>
+<div class="mt-6"><button id="export">Exportar dados</button> <button id="erase">Excluir meus dados</button></div>
+</section>
+<section id="home" hidden><small id="level"></small><h1 id="hello"></h1>
+<div class="hero grid sm:grid-cols-2 items-center gap-6">
+<div><small>PRÁTICA DE HOJE</small><h2 class="text-4xl">Let’s talk.</h2><p id="next"></p>
+<button class="primary" data-mode="Aula guiada">▶ Aula guiada</button><button data-page="modes">Outras aulas ↗</button></div>
+{% with location='home' %}{% include 'avatar.html' %}{% endwith %}</div>
+<article><h2>Qual é o seu nível?</h2><p>Converse para estimar seu nível de A1 a C2. A estimativa atualiza seu perfil e pode ser alterada.</p><button data-mode="Avaliação">Fazer avaliação →</button></article></section>
+<section id="modes" hidden><small>ESTÚDIO DE VOZ</small><h1>Como vamos praticar?</h1>
+<div class="hero">
+<small>CARREIRA</small><h2>Entrevista de emprego</h2>
+<p>Treine para uma vaga real em inglês. Escolha o tipo de entrevista e receba feedback ao final.</p>
+<button class="primary" data-page="interview">Preparar entrevista →</button>
+</div>
+<label>Tema ou situação<input id="topic" list="situations" maxlength="180" placeholder="Livre ou escolha uma situação"></label>
+<datalist id="situations">{% for t in ['Reunião profissional','Viagem internacional','Aeroporto','Restaurante','Hotel','Compras','Cotidiano','Tecnologia e desenvolvimento de software'] %}<option value="{{t}}">{% endfor %}</datalist>
+<div class="grid sm:grid-cols-2 gap-4 mt-6">
+{% for mode,desc in [('Conversa livre','Fale sobre seus interesses'),('Aula guiada','Pratique com apoio passo a passo'),('Simulação','Ensaie uma situação real'),('Gramática','Use estruturas em contexto'),('Vocabulário','Relembre palavras em frases'),('Pronúncia','Ouça e repita · feedback qualitativo')] %}
+<button class="card text-left" data-mode="{{mode}}"><small>0{{loop.index}} ↗</small><h2>{{mode}}</h2>{{desc}}</button>{% endfor %}
+</div></section>
+<section hidden id="interview">
+<button data-page="modes">← Voltar às modalidades</button>
+<h1>Entrevista de emprego</h1>
+<form id="interviewForm">
+<div class="grid sm:grid-cols-2 gap-4">
+<label>Vaga<input name="topic" required pattern=".*\S.*" maxlength="180" placeholder="Ex. Desenvolvedor Python pleno"></label>
+<label>Tipo de entrevista<select name="focus"><option>RH</option><option>Comportamental</option><option>Técnica</option></select></label>
+</div>
+<label>Contexto da vaga (opcional)<textarea name="details" rows="4" maxlength="1500" placeholder="Informe responsabilidades, requisitos ou habilidades que deseja treinar."></textarea></label>
+<p>Esses dados vão para o Gemini e ficam no histórico local. Evite informações confidenciais.</p>
+<p>A FolonIA fará uma pergunta por vez em inglês. As correções ficam para o final, mesmo se você escolheu recebê-las durante as aulas. Clique em Encerrar para solicitar a revisão em português.</p>
+<button class="primary">Iniciar entrevista por voz →</button>
+</form></section>
+<section hidden id="live" class="text-center"><small id="mode"></small><div id="connection" role="status"></div><time></time>
+{% with location='live' %}{% include 'avatar.html' %}{% endwith %}<canvas class="mx-auto" width="270" height="52"></canvas>
+<h2 id="speaker"></h2>
+<div class="flex flex-wrap justify-center gap-2"><button id="mic"></button><button id="sound"></button><button id="captions"></button><button class="primary" id="end">Encerrar</button></div>
+<article class="text-left max-h-64 overflow-auto" role="log" id="log"></article></section>
+{% for id,title in [('history','Suas aulas'),('words','Vocabulário'),('practice','Hora de revisar'),('progress','Sua evolução')] %}
+<section hidden id="{{id}}"><small>MEU APRENDIZADO</small><h1>{{title}}</h1><div></div></section>{% endfor %}
+</main>
+</body></html>
