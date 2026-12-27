@@ -29,6 +29,26 @@ FILES = (
 )
 
 
+def preview(out: Path) -> None:
+    template = Environment(
+        loader=FileSystemLoader("templates"), autoescape=select_autoescape()
+    ).get_template("preview.html")
+    files = [
+        name
+        for name in FILES
+        if name.startswith("voices/")
+        or name in ("folonia.svg", "style.css", "theme.js")
+    ]
+    out.mkdir()
+    for name in files:
+        target = out / "static" / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(Path("static") / name, target)
+    voices = [Path(name).stem for name in files if name.endswith(".mp3")]
+    (out / "index.html").write_text(template.render(voices=voices))
+    (out / ".nojekyll").touch()
+
+
 def build(out: Path, url: str, key: str) -> None:
     if not re.fullmatch(r"https://[a-z0-9-]+\.supabase\.co", url) or not re.fullmatch(
         r"sb_publishable_[A-Za-z0-9_-]+", key
@@ -56,8 +76,9 @@ def build(out: Path, url: str, key: str) -> None:
 
 
 if __name__ == "__main__":
-    build(
-        Path("dist"),
-        os.environ.get("SUPABASE_URL", ""),
-        os.environ.get("SUPABASE_PUBLISHABLE_KEY", ""),
-    )
+    url = os.environ.get("SUPABASE_URL", "")
+    key = os.environ.get("SUPABASE_PUBLISHABLE_KEY", "")
+    if not url and not key:
+        preview(Path("dist"))
+    else:
+        build(Path("dist"), url, key)

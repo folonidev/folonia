@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf8ff">
+<meta name="description" content="Pratique inglês com a FolonIA. Conheça as vozes e experimente uma questão de vocabulário sem cadastro.">
+<title>FolonIA · Sua professora de inglês com IA</title>
+<link rel="icon" href="static/folonia.svg">
+<script src="static/theme.js"></script>
+<link rel="stylesheet" href="static/style.css">
+<style>
+main{max-width:990px;margin:auto;padding:30px 5% 60px}
+.intro{display:grid;align-items:center;gap:20px}
+h1 span{color:#a1ffdf}
+.hero a{display:inline-block;border-radius:28px;text-decoration:none}
+#voices{display:flex;gap:8px;flex-wrap:wrap}
+#voices button{border:1px solid var(--line);color:var(--accent)}
+#voices button[aria-pressed=true]{background:var(--accent);color:var(--paper)}
+#voices button:focus-visible{outline-offset:1px}
+footer{padding:24px 0}
+@media(min-width:720px){.intro{grid-template-columns:1.6fr 1fr}}
+</style>
+</head>
+<body>
+<header class="flex items-center justify-between flex-wrap gap-3">
+<strong class="brand flex items-center gap-2"><img width="40" alt="" src="static/folonia.svg"><span>Folon<b>IA</b><span class="tagline">Sua professora de inglês com IA</span></span></strong>
+<button id="theme"><span class="to-dark">☾ <span>Tema escuro</span></span><span class="to-light">☀ <span>Tema claro</span></span></button>
+</header>
+<main>
+<div class="hero intro">
+<div><small>PRÉVIA INTERATIVA</small>
+<h1>Seu inglês<br><span>ganha voz.</span></h1>
+<p>Treine para uma entrevista, entenda aquela expressão da sua série favorita ou ensaie o que dizer no aeroporto. Você escolhe o próximo desafio.</p>
+<a class="primary" href="https://github.com/folonidev/folonia#rodar-no-pc">Usar a FolonIA no meu PC →</a></div>
+{% with location='home' %}{% include 'avatar.html' %}{% endwith %}
+</div>
+<article>
+<small>01 · DÊ O PLAY</small>
+<h2>Qual voz combina com você?</h2>
+<p>Ouça as quatro vozes da FolonIA. Aqui você não precisa de cadastro, chave nem microfone.</p>
+<div id="voices">{% for voice in voices %}<button aria-pressed="false" data-voice="{{voice}}">▶ {{voice}}</button>{% endfor %}</div>
+<p id="status" role="status"></p>
+</article>
+<article id="quiz">
+<small>02 · SUA VEZ</small>
+<h2 lang="en">I got a new job at a bank.</h2>
+<p>O que significa <strong>job</strong> nessa frase?</p>
+<button class="choice">A · Salário</button>
+<button class="choice" id="answer">B · Emprego</button>
+<button class="choice">C · Promoção</button>
+<p role="status" id="feedback"></p>
+</article>
+<footer>
+<h2>Quer continuar?</h2>
+<p>Esta prévia roda no GitHub Pages. As aulas por voz e as revisões personalizadas estão disponíveis na versão que você instala no computador com sua chave do Gemini.</p>
+<a href="https://github.com/folonidev/folonia#pt-br">Conheça o projeto</a> · <a href="https://github.com/folonidev/folonia#english" lang="en">Read in English</a>
+</footer>
+</main>
+<script>
+const player=new Audio()
+let current
+function reset(){
+ if(current)current.setAttribute('aria-pressed','false')
+ current=null
+ document.querySelector('#status').textContent=''
+}
+player.onended=reset
+for(const button of document.querySelectorAll('[data-voice]')){
+ button.onclick=async()=>{
+  const stop=button===current
+  player.pause()
+  reset()
+  if(stop)return
+  current=button
+  button.setAttribute('aria-pressed','true')
+  player.src='static/voices/'+button.dataset.voice+'.mp3'
+  document.querySelector('#status').textContent='Ouvindo '+button.dataset.voice+' · Clique de novo para parar.'
+  try{await player.play()}catch(e){
+   if(e.name!=='AbortError'){reset();document.querySelector('#status').textContent='Não foi possível reproduzir o áudio.'}
+  }
+ }
+}
+for(const option of document.querySelectorAll('.choice')){
+ option.onclick=()=>{
+  const answer=document.querySelector('#answer')
+  for(const button of document.querySelectorAll('.choice'))button.disabled=true
+  answer.classList.add('right')
+  if(option!==answer)option.classList.add('wrong')
+  document.querySelector('#feedback').textContent=(option===answer?'Acertou! ':'Quase! ')+
+   '“I got a new job” significa “Consegui um novo emprego”. Salário é “salary” e promoção é “promotion”.'
+ }
+}
+</script>
+</body></html>

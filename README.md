@@ -2,6 +2,12 @@
 
 **[🇧🇷 Português (Brasil)](#pt-br) · [🇺🇸 English](#english)**
 
+### [🎧 Experimentar a FolonIA no GitHub Pages](https://folonidev.github.io/folonia/)
+
+Ouça as quatro vozes e teste seu vocabulário **sem instalar nada, criar conta ou informar uma chave**. Para fazer aulas personalizadas com o Gemini, [rode a versão completa no PC](#rodar-no-pc).
+
+[Try the interactive preview in your browser](https://folonidev.github.io/folonia/) · [Run the full app on your computer](#run-locally)
+
 <a id="pt-br"></a>
 
 ## Sua professora de inglês com IA
@@ -10,19 +16,21 @@
 
 Oi! Eu sou o **Gabriel Foloni** 👋
 
-Criei a **FolonIA** pra ajudar a democratizar o ensino de inglês. Quero que mais gente consiga praticar conversação de um jeito simples, gastando o mínimo possível.
+Criei a **FolonIA** pra ajudar a democratizar o ensino de inglês. Quero que mais gente consiga praticar inglês de um jeito simples, gastando o mínimo possível.
 
-Tudo começou com uma vontade minha. Eu queria ter com quem conversar em inglês sempre que sobrasse um tempinho, sem precisar assinar mais um aplicativo. Queria poder ensaiar uma entrevista de emprego num dia, conversar sobre uma série no outro e ter alguém que lembrasse daquela palavra que eu sempre esqueço. 😅
+Pra mim, o inglês é uma língua que conecta o mundo. Quero entender uma palestra sem depender das legendas, ler sobre um assunto que me interessa e conseguir explicar minhas ideias pra alguém do outro lado do planeta.
+
+Eu queria ter alguém com quem praticar inglês no meu ritmo. Alguém que me ajudasse a perceber onde eu erro, a entender o porquê e a tentar de novo até me sentir à vontade. E queria fazer tudo isso sem precisar assinar mais um aplicativo. 😅
 
 Foi assim que comecei a construir a professora de inglês que eu queria ter. E resolvi abrir o código pra você também poder estudar do seu jeito.
 
 E o nome? Meu sobrenome é **Foloni**. Juntei com **IA** e deixei o “i” trabalhar em dois empregos. 😄
 
-### O que preciso pra começar?
+### O que preciso pra fazer uma aula?
 
 - **Uma conta Google** pra criar sua [chave do Gemini no Google AI Studio](https://aistudio.google.com/apikey).
 - **Um navegador com internet e microfone** no computador ou celular. Fones ajudam a evitar eco.
-- **Acesso à FolonIA.** Se alguém já te passou o endereço de uma instalação confiável, é só abrir. Quer rodar no seu computador? [Veja como](#rodar-no-pc).
+- **A versão completa da FolonIA** para as aulas por voz. [Veja como usar no computador](#rodar-no-pc).
 
 **Quanto custa?** A FolonIA é de código aberto e não cobra assinatura. O Google oferece uma faixa gratuita para alguns modelos, com limites de uso. Se você usa um projeto com faturamento ativo, as conversas e revisões podem gerar cobranças. Confira os [limites do seu projeto](https://aistudio.google.com/rate-limit) e os [preços do Gemini](https://ai.google.dev/gemini-api/docs/pricing).
 
@@ -97,19 +105,23 @@ Abra [http://127.0.0.1:8000](http://127.0.0.1:8000), salve seu perfil e conecte 
 
 Hi! I’m **Gabriel Foloni** 👋
 
-I built **FolonIA** to make learning English more accessible. I want more people to have a simple, affordable way to practice speaking English.
+I built **FolonIA** to make learning English more accessible. I want more people to have a simple, affordable way to practice English.
 
-It started with something I wanted for myself. I wanted someone to speak English with whenever I had a few minutes to spare, without paying for yet another app subscription. Someone I could rehearse a job interview with one day, chat with about a TV show the next, and count on to remember that one word I always forget. 😅
+To me, English is a language that connects the world. I want to follow a talk without relying on subtitles, read about things I’m curious about, and share my ideas with someone on the other side of the planet.
+
+I wanted someone to practice English with at my own pace. Someone who could help me spot my mistakes, understand why I made them, and try again until I felt comfortable. And I wanted to do all that without paying for yet another app subscription. 😅
 
 So I started building the English teacher I wished I had. Then I decided to open-source the project so you could learn your way, too.
 
 The name comes from my last name, **Foloni**, and **IA**, the Portuguese abbreviation for AI. The “i” gets to work two jobs. 😄
 
-### What do I need?
+[🎧 Try FolonIA on GitHub Pages](https://folonidev.github.io/folonia/) to hear all four voices and try a vocabulary question. No sign-up or API key required for the preview.
+
+### What do I need for a lesson?
 
 - **A Google account** to create your [Gemini API key in Google AI Studio](https://aistudio.google.com/apikey).
 - **A browser, an internet connection and a microphone** on your computer or phone. Headphones help prevent echo.
-- **Access to FolonIA.** Open a trusted installation or [run it on your computer](#run-locally).
+- **The full app** for live lessons. [Run it on your computer](#run-locally).
 
 The interface and lesson feedback are in Brazilian Portuguese. You’ll practice speaking English. The labels below match what you’ll see on screen.
 

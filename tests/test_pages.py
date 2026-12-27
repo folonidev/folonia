@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from scripts.cloud_resources import resources
-from scripts.pages import build
+from scripts.pages import build, preview
 
 
 def test_public_files(tmp_path):
@@ -23,3 +23,15 @@ def test_public_files(tmp_path):
         json.loads(Path("supabase/functions/folonia/resources.json").read_text())
         == resources()
     )
+
+
+def test_preview_without_supabase(tmp_path):
+    out = tmp_path / "preview"
+    preview(out)
+    html = (out / "index.html").read_text()
+    assert "PRÉVIA INTERATIVA" in html
+    assert "supabase-key" not in html
+    assert "keyForm" not in html
+    assert html.count("data-voice=") == 4
+    assert len(list(out.rglob("*.mp3"))) == 4
+    assert not (out / "static/cloud.js").exists()
