@@ -7,6 +7,7 @@
 {% if deployment == "pages" %}<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' wss://generativelanguage.googleapis.com {{ cloud_url }}; base-uri 'none'; object-src 'none'; form-action 'self'"><meta name="referrer" content="no-referrer">{% endif %}
 <meta name="deployment" content="{{ deployment }}">{% endif %}
 <title>FolonIA · Your AI English teacher</title>
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#faf8ff">
 <script src="./static/theme.js"></script>
 <link rel="manifest" href="./static/manifest.webmanifest">
@@ -99,6 +100,7 @@
 <p id="saveHint" class="text-sm" hidden>Ao marcar, a nova chave substitui a anterior após validação e fica disponível nos seus dispositivos. Desmarcada, vale só nesta aba por até uma hora.</p>
 <p id="keyStatus"></p><button class="primary" id="validateKey">Validar chave</button><button type="button" id="remove">Remover</button></form>
 </div></div>
+<button type="button" class="mt-6" id="systemTheme" hidden>Usar tema do aparelho</button>
 <div class="mt-6"><button id="export">Exportar dados</button> <button id="erase">Excluir meus dados</button></div>
 </section>
 <section id="home" hidden><small id="level"></small><h1 id="hello"></h1>

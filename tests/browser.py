@@ -91,6 +91,21 @@ def main():
                 page.click("#theme")
             page.click("#theme")
             assert page.locator("html.dark").count() == 0
+            # A manual light choice must survive a dark OS and a reload.
+            page.emulate_media(color_scheme="dark")
+            page.reload()
+            page.wait_for_selector("#systemTheme")
+            scheme = "getComputedStyle(document.documentElement).colorScheme"
+            assert set(page.evaluate(scheme).split()) == {"only", "light"}
+            assert page.evaluate("getComputedStyle(document.body).backgroundColor") == (
+                "rgb(250, 248, 255)"
+            )
+            page.click("#systemTheme")
+            page.wait_for_selector("html.dark")
+            assert page.evaluate("localStorage.getItem('theme')") is None
+            page.emulate_media(color_scheme="light")
+            page.wait_for_selector("html:not(.dark)")
+            assert page.is_hidden("#systemTheme")
             page.set_viewport_size({"width": 1280, "height": 940})
             page.fill("[name=name]", "Tester")
             for voice in ["Puck", "Puck", "Aoede", "Charon", "Kore"]:
