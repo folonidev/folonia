@@ -12,6 +12,7 @@
 <link rel="manifest" href="./static/manifest.webmanifest">
 <link rel="icon" href="./static/folonia.svg">
 <link rel="stylesheet" href="./static/style.css">
+<link rel="stylesheet" href="./static/studio.css">
 <link rel="modulepreload" href="./static/cloud.js">
 <link rel="modulepreload" href="./static/voice.js">
 {% if cloud_url %}<link rel="preconnect" href="{{ cloud_url }}" crossorigin>
@@ -36,7 +37,11 @@
 <div class="loading-dots" aria-hidden="true"><span></span><span></span><span></span></div>
 </section>
 <section id="settings" hidden>
-<div id="account" hidden>
+<div class="grid md:grid-cols-2 gap-8 items-center">
+<div class="hero"><small>ENGLISH STUDIO</small><h1>Seu inglês<br><span>ganha voz.</span></h1><p>Converse em inglês no seu ritmo e receba dicas a cada aula.</p>
+<div class="stage"><i aria-hidden="true"></i>{% with location='settings' %}{% include 'avatar.html' %}{% endwith %}<b aria-hidden="true">Hey!</b><b aria-hidden="true">Let’s go!</b></div>
+<p>Use fones e permita o microfone. A IA precisa de internet. O áudio vai ao Google. <span id="privacy">A transcrição fica no servidor local.</span></p></div>
+<div class="setup"><div id="account" hidden>
 <div><strong id="identity">Perfil de visitante</strong><p id="syncInfo"></p></div>
 <div>
 <button class="primary" id="login">Continuar com Google</button>
@@ -45,7 +50,7 @@
 </div></div>
 <div id="guestBackup" hidden>
 <div><strong>Começou sem entrar com o Google?</strong>
-<p>Continue de onde parou. Importe o arquivo JSON que você exportou da FolonIA para recuperar seu perfil, suas aulas e suas revisões como visitante.</p></div>
+<p>Importe seu JSON da FolonIA e continue de onde parou.</p></div>
 <button id="import" type="button">Importar dados</button>
 <input id="backupFile" type="file" accept=".json,application/json" hidden>
 </div>
@@ -60,11 +65,7 @@
 <button value="restore" class="primary">Restaurar progresso</button>
 </form>
 </dialog>
-<div class="grid md:grid-cols-2 gap-8 items-center">
-<div class="hero"><small>FOLONIA / ENGLISH STUDIO</small><h1>Seu inglês<br><span>ganha voz.</span></h1><p>Converse em inglês no seu ritmo e receba dicas a cada aula.</p>
-{% with location='settings' %}{% include 'avatar.html' %}{% endwith %}
-<p>Use fones e permita o microfone. A IA precisa de internet. O áudio vai ao Google. <span id="privacy">A transcrição fica no servidor local.</span></p></div>
-<div><form id="profile">
+<form id="profile">
 <h2>Seu perfil</h2>
 <label>Como podemos chamar você?<input required name="name" maxlength="50" placeholder="Seu nome"></label>
 <label>Objetivo<input name="goal" maxlength="300" placeholder="Ex. Trabalhar no exterior"></label>
@@ -93,7 +94,7 @@
 <div class="hero grid sm:grid-cols-2 items-center gap-6">
 <div><small>PRÁTICA DE HOJE</small><h2 class="text-4xl">Let’s talk.</h2><p id="next"></p>
 <button class="primary" data-mode="Aula guiada">▶ Aula guiada</button><button data-page="modes">Outras aulas ↗</button></div>
-{% with location='home' %}{% include 'avatar.html' %}{% endwith %}</div>
+<div class="stage"><i aria-hidden="true"></i>{% with location='home' %}{% include 'avatar.html' %}{% endwith %}<b aria-hidden="true">Hey!</b><b aria-hidden="true">Let’s go!</b></div></div>
 <article><h2>Qual é o seu nível?</h2><p>Converse para estimar seu nível de A1 a C2. A estimativa atualiza seu perfil e pode ser alterada.</p><button data-mode="Avaliação">Fazer avaliação →</button></article></section>
 <section id="modes" hidden><small>ESTÚDIO DE VOZ</small><h1>Como vamos praticar?</h1>
 <div class="hero">
@@ -121,7 +122,7 @@
 <button class="primary">Iniciar entrevista por voz →</button>
 </form></section>
 <section hidden id="live" class="text-center"><small id="mode"></small><div id="connection" role="status"></div><time></time>
-{% with location='live' %}{% include 'avatar.html' %}{% endwith %}<canvas class="mx-auto" width="270" height="52"></canvas>
+<div class="stage"><i aria-hidden="true"></i>{% with location='live' %}{% include 'avatar.html' %}{% endwith %}</div><canvas class="mx-auto" width="270" height="52"></canvas>
 <h2 id="speaker"></h2>
 <div class="flex flex-wrap justify-center gap-2"><button id="mic"></button><button id="sound"></button><button id="captions"></button><button class="primary" id="end">Encerrar</button></div>
 <article class="text-left max-h-64 overflow-auto" role="log" id="log"></article></section>

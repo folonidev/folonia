@@ -1,3 +1,4 @@
+import { celebrate } from './motion.js'
 import {parseBackup} from './backup.js'
 import * as cloud from './cloud.js'
 import {lesson,previewVoice} from './voice.js'
@@ -21,6 +22,7 @@ function cancelPreview(){
  preview?.abort()
  preview=null
  previewButton.textContent='▶ Ouvir voz'
+ $('#settings').classList.remove('speaking')
  previewStatus.textContent=''
 }
 profile.elements.voice.onchange=cancelPreview
@@ -31,7 +33,10 @@ previewButton.onclick=async()=>{
  previewButton.textContent='■ Parar'
  previewStatus.textContent='Preparando '+voice+'…'
  try{
-  await previewVoice(voice,controller.signal,()=>previewStatus.textContent='Ouvindo '+voice+'…')
+  await previewVoice(voice,controller.signal,()=>{
+   $('#settings').classList.add('speaking')
+   previewStatus.textContent='Ouvindo '+voice+'…'
+  })
   if(!controller.signal.aborted)previewStatus.textContent='Amostra de '+voice+' concluída.'
  }catch(e){
   if(!controller.signal.aborted)previewStatus.textContent=e.message
@@ -39,6 +44,7 @@ previewButton.onclick=async()=>{
   if(preview===controller){
    preview=null
    previewButton.textContent='▶ Ouvir voz'
+   $('#settings').classList.remove('speaking')
   }
  }
 }
@@ -98,6 +104,7 @@ function practice(){
     if(!demo)Object.assign(c,result.card)
     buttons[options.indexOf(c.translation)].classList.add('right')
     if(!result.correct)button.classList.add('wrong')
+    else celebrate(button)
     const msg=add(card,'p',(result.correct?'Acertou! ':'A resposta correta é “'+c.translation+'”. ')+
      (!demo&&!result.correct?'Revise novamente em um minuto.':''))
     msg.setAttribute('role','status')

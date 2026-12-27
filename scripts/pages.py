@@ -18,6 +18,8 @@ FILES = (
     "manifest.webmanifest",
     "pcm.js",
     "style.css",
+    "studio.css",
+    "motion.js",
     "theme.js",
     "voice.js",
     "vendor/auth.js",

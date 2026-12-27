@@ -34,11 +34,15 @@ export async function lesson(api,body){
  $('#sound').onclick=()=>{silent=!silent;gain.gain.value=silent?0:1;controls()}
  $('#captions').onclick=()=>{log.hidden=!log.hidden;controls()}
  const canvas=$('canvas'),pen=canvas.getContext('2d'),bins=new Uint8Array(64)
+ const stage=$('#live .stage'),speaker=$('#speaker')
  function draw(){
   const ai=playing.size>0
   $('#live').classList.toggle('speaking',ai)
   ;(ai?out:mic).getByteFrequencyData(bins)
-  $('#speaker').textContent=ai?'FolonIA falando':muted?'Microfone desligado':Math.max(...bins)>110?'Você falando':'Ouvindo…'
+  const volume=muted&&!ai?0:Math.max(...bins)
+  const label=ai?'FolonIA falando':muted?'Microfone desligado':volume>110?'Você falando':'Ouvindo…'
+  if(speaker.textContent!==label)speaker.textContent=label
+  stage.style.setProperty('--volume',String(1+volume/1800))
   pen.clearRect(0,0,270,52)
   pen.fillStyle=ai?'#ac59ef':'#06a78c'
   bins.forEach((v,i)=>pen.fillRect(7+i*4,26-v/10,3,2+v/5))
@@ -82,6 +86,8 @@ export async function lesson(api,body){
   clearTimeout(timeout)
   clearInterval(timer)
   cancelAnimationFrame(frame)
+  stage.style.removeProperty('--volume')
+  $('#live').classList.remove('speaking')
   socket?.close()
   stream?.getTracks().forEach(t=>t.stop())
   interrupt()

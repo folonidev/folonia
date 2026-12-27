@@ -72,6 +72,10 @@ def main():
                     time.sleep(0.2)
             page.wait_for_selector("#profile")
             assert page.locator("aside.usage").count() == 0
+            assert page.evaluate("document.getAnimations().length > 0")
+            page.emulate_media(reduced_motion="reduce")
+            page.wait_for_function("document.getAnimations().length === 0")
+            page.emulate_media(reduced_motion="no-preference")
 
             page.click("#theme")
             assert page.locator("html.dark").count() == 1
