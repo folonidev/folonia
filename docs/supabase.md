@@ -53,7 +53,7 @@ Referências de operação disponíveis em [Vault](https://supabase.com/docs/gui
 
 ## 4. Testar com F5
 
-Reinicie o F5 e entre em **Ajustes → Continuar com Google**. Se já usava o SQLite, entre pelo navegador e endereço habituais e escolha **Copiar progresso de visitante** antes de criar um perfil na conta. O aplicativo só copia para uma conta vazia. O original permanece no dispositivo. A cópia não inclui a chave.
+Reinicie o F5 e entre em **Ajustes → Continuar com Google**. Ao entrar, a aplicação passa a usar apenas os dados da sua conta na nuvem.
 
 Em **Conectar Gemini**, marque **Salvar chave na minha conta** para usar a mesma credencial em outros dispositivos. Para trocar, informe outra chave e marque novamente. Uma chave inválida não substitui a atual. Com a opção desmarcada, a chave temporária tem prioridade na aba por até uma hora. Remova a temporária para voltar à salva. **Remover da conta** exclui o segredo do Vault, mas não revoga a chave no Google nem encerra imediatamente tokens de aulas em andamento.
 
@@ -66,7 +66,7 @@ A prévia pública em [folonidev.github.io/folonia](https://folonidev.github.io/
 1. Envie o código para seu repositório sem incluir `.env`, banco ou cópias de segurança. Use um domínio dedicado se outros repositórios na mesma origem não forem confiáveis.
 2. Em **Settings → Pages**, escolha **GitHub Actions**. Em **Settings → Secrets and variables → Actions → Variables**, crie `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY` iguais às usadas no F5.
 3. Em **Actions**, execute manualmente **Publish FolonIA**. O workflow renderiza o Jinja durante o build, copia apenas arquivos públicos e publica o diretório `dist`. Sem as duas variáveis, o build gera apenas a prévia interativa. Com configuração parcial, ele falha para evitar publicação incorreta. A pasta `docs` contém a documentação.
-4. Aceite a atualização da PWA quando solicitado. Teste o login no celular e confirme que a conta mostra o mesmo histórico. Se a aba já estiver aberta, use **Ajustes → Sincronizar**.
+4. Aceite a atualização da PWA quando solicitado. Teste o login no celular e confirme que a conta mostra o mesmo histórico.
 
 ## Persistência e limites
 

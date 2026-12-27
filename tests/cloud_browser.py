@@ -104,17 +104,12 @@ def main():
 
         try:
             one = open_page()
+            one.click("#login")
+            one.wait_for_selector("#logout")
+            assert one.locator("#migrate, #sync").count() == 0
             one.fill("[name=name]", "Ana")
             one.click("#profile .primary")
             one.get_by_text("Perfil salvo.", exact=False).wait_for()
-            one.reload()
-            one.wait_for_selector("#login")
-            assert one.input_value("[name=name]") == "Ana"
-            one.click("#login")
-            one.wait_for_selector("#migrate")
-            one.on("dialog", lambda d: d.accept())
-            one.click("#migrate")
-            one.get_by_text("Progresso copiado.", exact=False).wait_for()
             assert not one.is_checked("#saveKey")
             one.fill("#keyForm input[type=password]", testkey)
             one.check("#saveKey")

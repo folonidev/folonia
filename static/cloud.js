@@ -128,21 +128,6 @@ async function modify(change) {
   }
   throw Error("Alterações simultâneas. Atualize e tente de novo.");
 }
-export async function migrateGuest() {
-  if (!account) return;
-  const source = pages
-    ? await guest()
-    : await fetch("/api/data").then((r) => r.json());
-  if (!source.profile?.name) {
-    throw Error("Não há perfil de visitante neste dispositivo.");
-  }
-  await modify((data) => {
-    if (
-      data.profile.name || data.history.length || Object.keys(data.cards).length
-    ) throw Error("A conta já tem progresso. Nada foi substituído.");
-    Object.assign(data, strip(source));
-  });
-}
 async function read() {
   if (expires <= Date.now()) ticket = undefined;
   const { data, suffix } = account

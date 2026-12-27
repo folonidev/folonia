@@ -14,7 +14,7 @@ Para instalar, use a opção de instalação do navegador ou Compartilhar → Ad
 
 ## Continuar no celular
 
-Em uma instalação com Supabase, entre com a mesma conta Google nos dois aparelhos. Use **Ajustes → Sincronizar** para atualizar uma aba aberta. A opção **Salvar chave na minha conta** é voluntária. Para aproveitar seu histórico antigo, escolha **Copiar progresso de visitante** no computador antes de preencher o perfil da conta nova. No GitHub Pages, o visitante usa IndexedDB local. Veja o [guia de ativação](supabase.md).
+Em uma instalação com Supabase, entre com a mesma conta Google nos dois aparelhos e todos os dados vêm direto da nuvem. A opção **Salvar chave na minha conta** é voluntária. No GitHub Pages, o visitante usa IndexedDB local. Veja o [guia de ativação](supabase.md).
 
 ## Onde ficam meus dados como visitante no F5?
 

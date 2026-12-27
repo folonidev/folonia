@@ -123,8 +123,7 @@ function render(){
  $('#syncInfo').textContent=signed?'Progresso sincronizado nesta conta.':'Entre para continuar em outros dispositivos ou use o perfil de visitante.'
  $('#privacy').textContent=signed?'Seu progresso é salvo na conta.':cloud.remote()?'O progresso fica neste navegador.':'A transcrição fica no servidor local.'
  for(const id of ['login','guest'])$('#'+id).hidden=signed
- for(const id of ['logout','sync','saveOption','saveHint'])$('#'+id).hidden=!signed
- $('#migrate').hidden=!signed||!!p.name
+ for(const id of ['logout','saveOption','saveHint'])$('#'+id).hidden=!signed
  $('#validateKey').textContent=key?'Validar nova chave':'Validar chave'
  $('#saveKey').checked=false
  if(state.suffix&&key==='Sessão')$('#keyStatus').textContent+=' · A chave salva ••••'+state.suffix+' volta ao remover a temporária.'
@@ -205,12 +204,6 @@ $('#keyForm').onsubmit=e=>{
 $('#login').onclick=()=>run(cloud.login)
 $('#guest').onclick=()=>profile.elements.name.focus()
 $('#logout').onclick=()=>run(cloud.logout)
-$('#sync').onclick=()=>run(()=>refresh('settings'))
-$('#migrate').onclick=()=>confirm('Copiar perfil e aulas deste visitante para sua conta? A chave não será copiada.')&&run(async()=>{
- await cloud.migrateGuest()
- await refresh('settings')
- notify('Progresso copiado. A cópia de visitante continua neste dispositivo.')
-})
 $('#export').onclick=()=>run(async()=>{
  const {profile,cards,history}=await api('data')
  const a=document.createElement('a')
