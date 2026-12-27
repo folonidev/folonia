@@ -20,3 +20,11 @@ jobs:
       - run: deno check supabase/functions/folonia/index.ts
       - run: deno test --allow-read --allow-env tests/edge_test.ts tests/migration_test.js
       - run: deno lint supabase/functions/folonia tests/edge_test.ts
+  deploy:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'folonidev/folonia'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml

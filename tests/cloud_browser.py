@@ -106,6 +106,7 @@ def main():
             one = open_page()
             one.click("#login")
             one.wait_for_selector("#logout")
+            assert one.is_hidden("#import")
             assert one.locator("#migrate, #sync").count() == 0
             one.fill("[name=name]", "Ana")
             one.click("#profile .primary")
@@ -135,6 +136,39 @@ def main():
             two.click("[data-page=settings]")
             assert "1234" in two.inner_text("#keyStatus")
             two.on("dialog", lambda d: d.accept())
+            with two.expect_download() as download:
+                two.click("#export")
+            backup = Path(folder) / "folonia.json"
+            download.value.save_as(backup)
+            assert testkey not in backup.read_text()
+            guest = open_page()
+            assert guest.is_disabled("#export")
+            guest.set_input_files("#backupFile", str(backup))
+            guest.click("#confirmImport [value=cancel]")
+            assert guest.input_value("[name=name]") == ""
+            guest.set_input_files("#backupFile", str(backup))
+            guest.click("#confirmImport [value=restore]")
+            guest.get_by_text("Progresso restaurado!", exact=False).wait_for()
+            guest.reload()
+            guest.wait_for_selector("#import")
+            assert guest.input_value("[name=name]") == "Ana"
+            guest.click("[data-page=history]")
+            assert "Bom trabalho" in guest.inner_text("#history")
+            guest.click("[data-page=settings]")
+            for invalid in (b"{", b'{"profile":{},"cards":{},"history":[]}'):
+                guest.set_input_files(
+                    "#backupFile",
+                    {
+                        "name": "invalid.json",
+                        "mimeType": "application/json",
+                        "buffer": invalid,
+                    },
+                )
+                guest.wait_for_selector("#notice")
+                assert guest.is_hidden("#confirmImport")
+            guest.reload()
+            guest.wait_for_selector("#import")
+            assert guest.input_value("[name=name]") == "Ana"
             two.click("#remove")
             two.wait_for_selector("#remove", state="hidden")
             assert not state["suffix"]

@@ -7,6 +7,7 @@ from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from . import gemini, learning
+from .backup import Backup
 from .config import settings
 from .models import Lesson, Student, database
 from .schemas import Answer, CardRequest, Finish, Key, Profile, Quiz, Start
@@ -42,7 +43,7 @@ def history(db: Session, v: Visitor, limit: int | None = None) -> list:
 
     for lesson in lessons:
         for turn in lesson["turns"]:
-            if turn["role"] == "Luma":
+            if turn["role"] != "Você":
                 turn["role"] = "FolonIA"
     return lessons
 
@@ -64,6 +65,23 @@ async def data(db: DB, v: User) -> dict:
         "history": history(db, v),
         "key": "Sessão" if v.key else "Ambiente" if credential(v) else "",
     }
+
+
+@router.post("/import")
+async def restore(backup: Backup, db: DB, v: User) -> None:
+    if v.start:
+        raise HTTPException(409, "Encerre a aula antes de importar.")
+    data = backup.model_dump(exclude_unset=True)
+    s = db.get(Student, v.owner) or Student(id=v.owner)
+    s.profile = data["profile"]
+    s.cards = data["cards"]
+    db.add(s)
+    db.execute(delete(Lesson).where(Lesson.owner == v.owner))
+    # Exports are newest first. Restore in insertion order for history().
+    db.add_all(
+        Lesson(owner=v.owner, data=lesson) for lesson in reversed(data["history"])
+    )
+    db.commit()
 
 
 @router.post("/profile")

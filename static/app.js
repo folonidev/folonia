@@ -1,3 +1,4 @@
+import {parseBackup} from './backup.js'
 import * as cloud from './cloud.js'
 import {lesson,previewVoice} from './voice.js'
 const $=s=>document.querySelector(s)
@@ -117,6 +118,8 @@ function render(){
  for(const [name,value] of Object.entries(p))profile.elements[name].value=value
  $('#keyStatus').textContent=key?'Chave configurada · '+key:'A chave fica em memória por até 1 h de inatividade.'
  const signed=!!cloud.account
+ $('#guestBackup').hidden=signed
+ $('#export').disabled=!p.name
  $('#remove').hidden=!key||key==='Ambiente'
  $('#remove').textContent=key==='Sessão'?'Remover da sessão':'Remover da conta'
  $('#account').hidden=!cloud.enabled
@@ -205,8 +208,30 @@ $('#keyForm').onsubmit=e=>{
 $('#login').onclick=()=>run(cloud.login)
 $('#guest').onclick=()=>profile.elements.name.focus()
 $('#logout').onclick=()=>run(cloud.logout)
+const backupFile=$('#backupFile')
+$('#import').onclick=()=>backupFile.click()
+backupFile.onchange=()=>run(async()=>{
+ const file=backupFile.files[0]
+ backupFile.value=''
+ if(!file||cloud.account||active)return
+ const data=parseBackup(await file.text())
+ const dialog=$('#confirmImport')
+ $('#backupSummary').textContent=data.profile.name+' · '+data.profile.level+' · Aulas: '+data.history.length+' · Palavras: '+Object.keys(data.cards).length
+ $('#overwriteWarning').hidden=!state.profile.name
+ dialog.returnValue='cancel'
+ dialog.showModal()
+ await new Promise(resolve=>dialog.addEventListener('close',resolve,{once:true}))
+ if(dialog.returnValue!=='restore'||cloud.account||active)return
+ $('#import').disabled=true
+ try{
+  await api('import',data)
+  await refresh('settings')
+  notify('Progresso restaurado! '+(state.key?'Você já pode continuar.':'Conecte sua chave Gemini para iniciar uma aula.'))
+ }finally{$('#import').disabled=false}
+})
 $('#export').onclick=()=>run(async()=>{
  const {profile,cards,history}=await api('data')
+ if(!profile.name)throw Error('Salve seu perfil antes de exportar os dados.')
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([JSON.stringify({profile,cards,history})],{type:'application/json'}))
  a.download='folonia.json'

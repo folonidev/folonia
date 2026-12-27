@@ -43,6 +43,23 @@
 <button id="guest">Continuar como visitante</button>
 <button hidden id="logout">Sair</button>
 </div></div>
+<div id="guestBackup" hidden>
+<div><strong>Começou sem entrar com o Google?</strong>
+<p>Continue de onde parou. Importe o arquivo JSON que você exportou da FolonIA para recuperar seu perfil, suas aulas e suas revisões como visitante.</p></div>
+<button id="import" type="button">Importar dados</button>
+<input id="backupFile" type="file" accept=".json,application/json" hidden>
+</div>
+<dialog id="confirmImport" aria-labelledby="restoreTitle">
+<small>PROGRESSO DE VISITANTE</small>
+<h2 id="restoreTitle">Restaurar este perfil?</h2>
+<p id="backupSummary"></p>
+<p id="overwriteWarning">Isso substitui o progresso de visitante atual. Para guardar uma cópia, cancele e use Exportar dados antes de continuar.</p>
+<p>A chave do Gemini não faz parte do arquivo. Sua conta Google não será alterada.</p>
+<form method="dialog">
+<button value="cancel" autofocus>Cancelar</button>
+<button value="restore" class="primary">Restaurar progresso</button>
+</form>
+</dialog>
 <div class="grid md:grid-cols-2 gap-8 items-center">
 <div class="hero"><small>FOLONIA / ENGLISH STUDIO</small><h1>Seu inglês<br><span>ganha voz.</span></h1><p>Converse em inglês no seu ritmo e receba dicas a cada aula.</p>
 {% with location='settings' %}{% include 'avatar.html' %}{% endwith %}

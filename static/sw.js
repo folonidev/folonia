@@ -1,7 +1,7 @@
 const root=new URL(self.registration.scope)
 const prefix='folonia-'+root.pathname+'-'
-const cacheName=prefix+'v14'
-const assets=['','static/cloud.js','static/vendor/auth.js','static/theme.js','static/style.css','static/folonia.svg','static/192.png','static/512.png','static/app.js','static/voice.js','static/pcm.js','static/manifest.webmanifest']
+const cacheName=prefix+'v15'
+const assets=['','static/backup.js','static/cloud.js','static/vendor/auth.js','static/theme.js','static/style.css','static/folonia.svg','static/192.png','static/512.png','static/app.js','static/voice.js','static/pcm.js','static/manifest.webmanifest']
 assets.push(...['Kore','Aoede','Puck','Charon'].map(voice=>'static/voices/'+voice+'.mp3'))
 const urls=assets.map(x=>new URL(x,root).href)
 self.oninstall=e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(urls)))

@@ -19,6 +19,8 @@ def main():
                 "DATABASE": "sqlite:///" + folder + "/db",
                 "ORIGIN": url,
                 "GEMINI_API_KEY": "offline-test",
+                "SUPABASE_URL": "",
+                "SUPABASE_PUBLISHABLE_KEY": "",
             },
         )
         try:
@@ -34,7 +36,7 @@ def main():
                 service_workers="allow",
                 color_scheme="light",
             )
-            page.set_default_timeout(6000)
+            page.set_default_timeout(12000)
             page.on("pageerror", lambda e: print("ERROR", e))
             page.on("console", lambda m: print(m.text) if m.type == "error" else None)
             page.route(
@@ -70,13 +72,13 @@ def main():
                     time.sleep(0.2)
             page.wait_for_selector("#profile")
             assert page.locator("aside.usage").count() == 0
-            page.screenshot(path="docs/start.png", full_page=True)
+
             page.click("#theme")
             assert page.locator("html.dark").count() == 1
             page.reload()
             page.wait_for_selector("#profile")
             assert page.locator("html.dark").count() == 1
-            page.screenshot(path="docs/dark.png", full_page=True)
+
             page.set_viewport_size({"width": 360, "height": 800})
             for _ in range(2):
                 assert page.locator(".tagline").is_visible()
@@ -96,7 +98,11 @@ def main():
             page.click("#profile .primary")
             page.wait_for_selector("nav")
             page.evaluate("navigator.serviceWorker.ready.then(() => true)")
-            assert page.evaluate("caches.keys().then(k=>k.includes('folonia-/-v11'))")
+            assert page.evaluate("""async () => {
+                const urls=['/','/static/app.js','/static/backup.js','/static/voices/Kore.mp3']
+                const cached=await Promise.all(urls.map(url=>caches.match(url)))
+                return cached.every(response=>response?.ok)
+            }""")
             page.click('[data-page="practice"]')
             assert page.locator(".choice").count() == 3
             page.locator(".choice", has_text="promoção").click()

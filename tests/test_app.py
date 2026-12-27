@@ -218,3 +218,41 @@ def test_legacy_quiz(client, monkeypatch):
     assert not learning.valid_quiz(
         "emprego", {**quiz, "distractors": ["Emprego", "promoção"]}
     )
+
+
+def test_guest_restore_atomic_and_isolated(client):
+    client.post("/api/key", json={"key": key})
+    snapshot = client.get("/api/data").json()
+    backup = {
+        "profile": {**profile, "name": "Bia"},
+        "cards": {
+            "job": {"translation": "emprego", "stage": 3, "due": 100, "attempts": 4}
+        },
+        "history": [
+            {**start, "date": day, "seconds": 50, "level": "A1", **finish}
+            for day in [300, 200]
+        ],
+    }
+    for invalid in (
+        {},
+        {"key": "private"},
+        {"history": [{"bad": 123}]},
+        {"profile": {}},
+        {"cards": {"job": {"stage": 99}}},
+    ):
+        assert (
+            client.post(
+                "/api/import", json={**backup, **invalid} if invalid else invalid
+            ).status_code
+            == 422
+        )
+    assert client.get("/api/data").json() == snapshot
+    for _ in range(2):
+        assert client.post("/api/import", json=backup).is_success
+    assert client.get("/api/data").json() == {**backup, "key": "Sessão"}
+    original = client.cookies.get("folonia")
+    client.cookies.clear()
+    assert client.post("/api/import", json={**backup, "history": []}).is_success
+    client.cookies.clear()
+    client.cookies.set("folonia", original)
+    assert client.get("/api/data").json()["history"] == backup["history"]

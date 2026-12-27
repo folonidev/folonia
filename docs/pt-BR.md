@@ -16,9 +16,15 @@ Para instalar, use a opção de instalação do navegador ou Compartilhar → Ad
 
 Em uma instalação com Supabase, entre com a mesma conta Google nos dois aparelhos e todos os dados vêm direto da nuvem. A opção **Salvar chave na minha conta** é voluntária. No GitHub Pages, o visitante usa IndexedDB local. Veja o [guia de ativação](supabase.md).
 
+### Quer continuar sem entrar com o Google?
+
+Em **Ajustes → Exportar dados**, baixe o arquivo `folonia.json`. Abra a FolonIA como visitante no aparelho de destino, clique em **Importar dados**, escolha o JSON e confira o resumo. **Restaurar progresso** substitui o perfil, as aulas e o vocabulário de visitante. Você pode cancelar antes de confirmar. Exporte antes se quiser preservar o progresso anterior. A conta Google fica intacta.
+
+O arquivo contém transcrições e deve ficar em local privado. A chave Gemini não é exportada. Para usar novamente em outro aparelho, conecte sua chave. Cada transferência é uma cópia pontual. Exporte outra vez depois de estudar para levar o progresso mais recente.
+
 ## Onde ficam meus dados como visitante no F5?
 
-O SQLite usa o arquivo local `folonia.db` por padrão. Instalações anteriores continuam usando o banco existente. A tabela `students` contém perfil e cartões de revisão. A tabela `lessons` contém aulas, transcrições, duração e revisões. Esses textos ficam sem criptografia no arquivo. Com a aplicação parada, copie o banco para fazer backup. A exportação JSON é para consulta e ainda não há importação pela interface.
+O SQLite usa o arquivo local `folonia.db` por padrão. Se sua instalação usava outro nome, pare o servidor e renomeie o banco anterior para `folonia.db` antes de iniciar, sem sobrescrever um banco existente. A tabela `students` contém perfil e cartões de revisão. A tabela `lessons` contém aulas, transcrições, duração e revisões. Esses textos ficam sem criptografia no arquivo. Com a aplicação parada, copie o banco para fazer backup.
 
 O cookie HttpOnly `folonia` identifica o perfil por meio de um hash. Sua validade de um ano se renova nas chamadas à API. Reiniciar o servidor preserva o histórico. Apagar o cookie, trocar de navegador ou mudar de 127.0.0.1 para localhost pode deixar o perfil inacessível. Não há login nem recuperação automática.
 

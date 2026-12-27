@@ -1,5 +1,3 @@
-from pathlib import Path
-
 from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings
 
@@ -14,9 +12,7 @@ class Settings(BaseSettings):
     review_model: str = "gemini-3.5-flash-lite"
     minutes: int = Field(20, ge=1, le=30)
     gemini_api_key: SecretStr = SecretStr("")
-    database: str = (
-        "sqlite:///luma.db" if Path("luma.db").exists() else "sqlite:///folonia.db"
-    )
+    database: str = "sqlite:///folonia.db"
 
 
 settings = Settings(_env_file=".env")

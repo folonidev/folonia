@@ -68,8 +68,6 @@ async def secure(request: Request, call_next):
                 secure=settings.origin.startswith("https"),
                 samesite="strict",
             )
-        if "luma" in request.cookies:
-            response.delete_cookie("luma")
         response.headers["Cache-Control"] = "no-store"
         logging.getLogger("uvicorn.error").info(
             json.dumps(

@@ -61,11 +61,11 @@ Teste em uma janela privada com a mesma conta e depois com outra conta. Confira 
 
 ## 5. Publicar no GitHub Pages
 
-A prévia pública em [folonidev.github.io/folonia](https://folonidev.github.io/folonia/) usa a branch `gh-pages`. Para substituir essa prévia pelo aplicativo com autenticação e aulas, conclua as etapas anteriores e siga estes passos.
+A [FolonIA](https://folonidev.github.io/folonia/) usa o aplicativo completo. Para publicar sua própria instalação, conclua as etapas anteriores e siga estes passos.
 
 1. Envie o código para seu repositório sem incluir `.env`, banco ou cópias de segurança. Use um domínio dedicado se outros repositórios na mesma origem não forem confiáveis.
 2. Em **Settings → Pages**, escolha **GitHub Actions**. Em **Settings → Secrets and variables → Actions → Variables**, crie `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY` iguais às usadas no F5.
-3. Em **Actions**, execute manualmente **Publish FolonIA**. O workflow renderiza o Jinja durante o build, copia apenas arquivos públicos e publica o diretório `dist`. Sem as duas variáveis, o build gera apenas a prévia interativa. Com configuração parcial, ele falha para evitar publicação incorreta. A pasta `docs` contém a documentação.
+3. Em **Actions**, execute manualmente **Publish FolonIA**. O workflow renderiza o Jinja durante o build, copia apenas arquivos públicos e publica o diretório `dist`. No repositório folonidev/folonia, cada push na main também publica após a aprovação dos testes do Check. O workflow exige as duas variáveis para evitar substituir o aplicativo pela prévia. A pasta `docs` contém a documentação.
 4. Aceite a atualização da PWA quando solicitado. Teste o login no celular e confirme que a conta mostra o mesmo histórico.
 
 ## Persistência e limites

@@ -242,6 +242,11 @@ export async function request(path, body, method) {
     ticket = undefined;
     return;
   }
+  if (path === "import") {
+    if (account || current) throw Error("Importação disponível apenas para visitantes fora de uma aula.")
+    await guest(data => Object.assign(data, strip(body)))
+    return
+  }
   if (path === "profile") {
     await modify((d) => d.profile = body);
     return;

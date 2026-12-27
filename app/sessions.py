@@ -24,7 +24,7 @@ visitors: dict[str, Visitor] = {}
 
 def identify(request: Request) -> tuple[str, Visitor]:
     now = time.time()
-    token = request.cookies.get("folonia") or request.cookies.get("luma", "")
+    token = request.cookies.get("folonia", "")
     if len(token) != 64 or not token.isalnum():
         token = secrets.token_hex(32)
     owner = hashlib.sha256(token.encode()).hexdigest()

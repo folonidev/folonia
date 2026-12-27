@@ -1,5 +1,10 @@
 name: Publish FolonIA
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  workflow_call:
+concurrency:
+  group: folonia-pages
+  cancel-in-progress: false
 permissions:
   contents: read
   pages: write
@@ -13,7 +18,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
-      - run: uv run --locked python -m scripts.pages
+      - name: Build the live app
+        run: |
+          test -n "$SUPABASE_URL" && test -n "$SUPABASE_PUBLISHABLE_KEY" || {
+            echo "::error::Configure SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY before publishing."
+            exit 1
+          }
+          uv run --locked python -m scripts.pages
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}

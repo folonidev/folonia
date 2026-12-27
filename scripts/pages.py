@@ -12,6 +12,7 @@ FILES = (
     "192.png",
     "512.png",
     "app.js",
+    "backup.js",
     "cloud.js",
     "folonia.svg",
     "manifest.webmanifest",

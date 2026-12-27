@@ -76,7 +76,13 @@ A IA pode errar. A estimativa de nível e os comentários sobre pronúncia serve
 
 **Sim, tudo automático!** É só clicar em **Continuar com Google** com a mesma conta nos dois aparelhos. Seu perfil, histórico de aulas, vocabulário e exercícios vêm 100% da nuvem — e, se você marcou **Salvar chave na minha conta**, até a sua chave do Gemini acompanha você. Só encerre a aula em um aparelho antes de abrir no outro. Em computadores compartilhados, use **Sair**.
 
-Se preferir usar como **visitante** (sem login), seu progresso fica salvo só naquele navegador. Antes de limpar os dados do site, use **Ajustes → Exportar dados**.
+### Começou sem entrar com o Google? Continue de onde parou. 🎒
+
+1. No navegador em que você estudou, abra **Ajustes → Exportar dados** e guarde o arquivo `folonia.json`.
+2. No outro aparelho, abra a FolonIA **como visitante**, clique em **Importar dados** e escolha o arquivo.
+3. Confira o nome, o nível e a quantidade de aulas e palavras. Clique em **Restaurar progresso**.
+
+A importação substitui o progresso de visitante neste navegador. Exporte uma cópia antes se quiser guardar o que já está lá. O arquivo contém suas transcrições, então mantenha-o privado. A chave Gemini fica fora do arquivo. Para continuar as aulas de voz em outro aparelho, informe sua chave novamente.
 
 <a id="rodar-no-pc"></a>
 
@@ -167,7 +173,13 @@ AI can make mistakes. Use the level estimate and pronunciation feedback as study
 
 **Yes, automatically!** Just select **Continuar com Google** with the same account on both devices. Your profile, lesson history, vocabulary and exercises load 100% from the cloud — and if you checked **Salvar chave na minha conta**, your Gemini key comes with you too. Just end your lesson on one device before switching to the other. Use **Sair** on shared computers.
 
-If you prefer **guest mode** (no sign-in), your progress stays in that browser only. Before clearing site data, select **Ajustes → Exportar dados**.
+### Studying without a Google login? Pick up where you left off. 🎒
+
+1. In your original browser, choose **Ajustes → Exportar dados** and keep the `folonia.json` file.
+2. Open FolonIA as a **guest** on the other device, choose **Importar dados** and select the file.
+3. Check the name, level, lesson count and vocabulary count, then select **Restaurar progresso**.
+
+Restoring replaces guest progress in this browser. Export a copy first to keep your current progress. Keep the file private because it includes transcripts. Your Gemini key stays out of the file, so enter it again on a new device to start voice lessons.
 
 <a id="run-locally"></a>
 
@@ -199,7 +211,7 @@ deno test --allow-env --allow-read tests/edge_test.ts tests/migration_test.js
 uv run tailwindcss -i theme.css -o static/style.css --minify
 ```
 
-Browser tests use Chrome with virtual audio and mocked services. No real API key is needed. Compiled CSS is tracked. Bump the cache version in static/sw.js after changing frontend assets.
+Playwright is a development dependency for the Chrome tests with virtual audio and mocked services. For a runtime-only installation, use `uv sync --locked --no-dev` and `uv run --no-dev uvicorn main:app`. No real API key is needed. Compiled CSS is tracked. Bump the cache version in static/sw.js after changing frontend assets.
 
 </details>
 
