@@ -45,6 +45,7 @@ function show(page){
  cancelPreview()
  document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==page)
  $('nav').hidden=page==='live'||!state.profile.name
+ $('#talkNow').hidden=page==='live'||!state?.profile?.name||!state?.key
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.page===page))
  window.scrollTo(0,0)
  if(page==='practice')practice()

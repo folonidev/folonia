@@ -99,3 +99,26 @@ summary{cursor:pointer;font-weight:bold}
 #identity{overflow-wrap:anywhere}
 #saveKey{display:inline-block;width:18px;height:18px;vertical-align:middle;margin:0 5px 2px 0;accent-color:var(--accent)}
 #export{color:var(--accent);text-decoration:underline}
+main{padding-bottom:96px}
+#talkNow:not([hidden]){
+ position:fixed;right:20px;bottom:20px;z-index:20;
+ display:inline-flex;align-items:center;gap:10px;
+ padding:14px 22px;border-radius:999px;font-size:15px;font-weight:800;
+ color:#fff;background:linear-gradient(120deg,#df4390,#6b2be0);
+ box-shadow:0 10px 28px #6b2be052;
+ border:2px solid #ffffff66;
+}
+#talkNow:hover{transform:translateY(-3px) scale(1.03);color:#fff;background:linear-gradient(120deg,#e94e98,#5920d1);box-shadow:0 14px 34px #6b2be06b}
+.dark #talkNow:not([hidden]){color:#19153f;background:linear-gradient(120deg,#a1ffdf,#cdb6ff);border-color:#ffffff80;box-shadow:0 10px 30px #00000066}
+.dark #talkNow:hover{color:#19153f;background:linear-gradient(120deg,#c9ffec,#dfd1ff)}
+.live-dot{width:10px;height:10px;border-radius:999px;background:#a1ffdf;box-shadow:0 0 0 0 #a1ffdf99;flex-shrink:0}
+.dark .live-dot{background:#df4390;box-shadow:0 0 0 0 #df439099}
+@media(prefers-reduced-motion:no-preference){
+ #talkNow:not([hidden]){animation:bob 3.2s ease-in-out infinite}
+ .live-dot{animation:pulse 1.8s ease-out infinite}
+ @keyframes bob{50%{transform:translateY(-4px)}}
+ @keyframes pulse{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+}
+@media(max-width:450px){
+ #talkNow:not([hidden]){right:14px;bottom:14px;padding:13px 18px;font-size:14px}
+}
