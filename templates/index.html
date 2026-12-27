@@ -6,7 +6,7 @@
 <meta name="supabase-key" content="{{ public_key }}">
 {% if deployment == "pages" %}<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' wss://generativelanguage.googleapis.com {{ cloud_url }}; base-uri 'none'; object-src 'none'"><meta name="referrer" content="no-referrer">{% endif %}
 <meta name="deployment" content="{{ deployment }}">{% endif %}
-<title>FolonIA · Sua professora de inglês com IA</title>
+<title>FolonIA · Your AI English teacher</title>
 <meta name="theme-color" content="#faf8ff">
 <script src="./static/theme.js"></script>
 <link rel="manifest" href="./static/manifest.webmanifest">
@@ -20,7 +20,7 @@
 </head>
 <body>
 <header class="flex items-center justify-between flex-wrap gap-3">
-<strong class="brand flex items-center gap-2"><img width="40" alt="" src="./static/folonia.svg"><span>Folon<b>IA</b><span class="tagline">Sua professora de inglês com IA</span></span></strong>
+<strong class="brand flex items-center gap-2"><img width="40" alt="" src="./static/folonia.svg"><span>Folon<b>IA</b><span class="tagline">Your AI English teacher</span></span></strong>
 <nav class="flex flex-wrap" hidden>
 {% for id,label in [('home','Início'),('modes','Estudar'),('history','Histórico'),('words','Vocabulário'),('practice','Exercícios'),('progress','Evolução'),('settings','Ajustes')] %}
 <button data-page="{{id}}">{{label}}</button>{% endfor %}

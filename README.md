@@ -10,7 +10,7 @@
 
 <a id="pt-br"></a>
 
-## Sua professora de inglês com IA
+## Your AI English teacher
 
 [🚀 Começar no PC](#rodar-no-pc) · [📱 Continuar no celular](docs/pt-BR.md#continuar-no-celular) · [💡 Sugerir melhorias](CONTRIBUTING.md)
 
@@ -22,7 +22,7 @@ Pra mim, o inglês é uma língua que conecta o mundo. Quero entender uma palest
 
 Eu queria ter alguém com quem praticar inglês no meu ritmo. Alguém que me ajudasse a perceber onde eu erro, a entender o porquê e a tentar de novo até me sentir à vontade. E queria fazer tudo isso sem precisar assinar mais um aplicativo. 😅
 
-Foi assim que comecei a construir a professora de inglês que eu queria ter. E resolvi abrir o código pra você também poder estudar do seu jeito.
+Foi assim que comecei a construir o projeto que eu queria ter pra estudar inglês. E resolvi abrir o código pra você também poder estudar do seu jeito.
 
 E o nome? Meu sobrenome é **Foloni**. Juntei com **IA** e deixei o “i” trabalhar em dois empregos. 😄
 
