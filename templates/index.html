@@ -12,6 +12,10 @@
 <link rel="manifest" href="./static/manifest.webmanifest">
 <link rel="icon" href="./static/folonia.svg">
 <link rel="stylesheet" href="./static/style.css">
+<link rel="modulepreload" href="./static/cloud.js">
+<link rel="modulepreload" href="./static/voice.js">
+{% if cloud_url %}<link rel="preconnect" href="{{ cloud_url }}" crossorigin>
+<link rel="modulepreload" href="./static/vendor/auth.js">{% endif %}
 <script type="module" src="./static/app.js"></script>
 </head>
 <body>
@@ -25,6 +29,12 @@
 </header>
 <div id="notice" role="status" hidden></div>
 <main class="mx-auto max-w-4xl px-5 py-10">
+<section id="loading" class="text-center" role="status" aria-live="polite">
+{% with location='loading' %}{% include 'avatar.html' %}{% endwith %}
+<h2>Preparando seu espaço…</h2>
+<p>Conectando à FolonIA.</p>
+<div class="loading-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+</section>
 <section id="settings" hidden>
 <div id="account" hidden>
 <div><strong id="identity">Perfil de visitante</strong><p id="syncInfo"></p></div>

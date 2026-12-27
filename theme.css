@@ -122,3 +122,15 @@ main{padding-bottom:96px}
 @media(max-width:450px){
  #talkNow:not([hidden]){right:14px;bottom:14px;padding:13px 18px;font-size:14px}
 }
+#loading:not([hidden]){display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56vh;padding:24px 0}
+#loading .persona{width:150px;margin:0 auto 6px}
+#loading h2{margin:8px 0 6px;font-size:clamp(26px,4vw,34px)}
+#loading p{margin:0 0 18px;opacity:.75;font-size:15px}
+.loading-dots{display:inline-flex;gap:8px}
+.loading-dots span{width:10px;height:10px;border-radius:999px;background:var(--accent);opacity:.35}
+@media(prefers-reduced-motion:no-preference){
+ .loading-dots span{animation:ldot 1.2s ease-in-out infinite}
+ .loading-dots span:nth-child(2){animation-delay:.18s}
+ .loading-dots span:nth-child(3){animation-delay:.36s}
+ @keyframes ldot{0%,80%,100%{transform:scale(.8);opacity:.3}40%{transform:scale(1.25);opacity:1}}
+}

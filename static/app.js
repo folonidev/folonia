@@ -262,6 +262,7 @@ run(async()=>{
   await cloud.initialize()
   await refresh()
  }catch(e){
+  $('#loading').hidden=true
   if(cloud.enabled){
    $('#settings').hidden=false
    $('#account').hidden=false
