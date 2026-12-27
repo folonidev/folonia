@@ -10,14 +10,14 @@ Oi! Eu sou o **Gabriel Foloni** 👋
 
 Criei a **FolonIA** pra democratizar a prática do inglês. Eu queria treinar no meu ritmo, sem precisar assinar mais um aplicativo.
 
-Sabe quando você entende uma pergunta em inglês, mas na hora de responder dá aquele branco? 😅 Aqui dá pra ensaiar uma entrevista por voz, receber dicas em português e revisar as palavras que apareceram na conversa.
+Como dev, o inglês faz parte da minha rotina, seja lendo documentações, assistindo a conteúdos ou buscando novas oportunidades profissionais. Mas consumir conteúdo em inglês é bem diferente de conseguir se expressar nele com naturalidade.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/start.png">
   <img src="docs/folonia-demo.gif" width="684" alt="Aula simulada de 14 segundos com entrevista técnica e revisão de vocabulário">
 </picture>
 
-E o nome? Juntei **Foloni** com **IA** e deixei o “i” trabalhar em dois empregos. 😄
+O nome surgiu da junção do meu sobrenome, **Foloni**, com **IA**. Confesso que achei conveniente demais pra deixar passar.
 
 ### O que preciso pra fazer uma aula?
 
@@ -127,14 +127,14 @@ Hi! I’m **Gabriel Foloni** 👋
 
 I built **FolonIA** to make English practice more accessible. I wanted to learn at my own pace without another subscription.
 
-Ever understood a question in English and then drawn a blank when it was your turn to speak? 😅 Here you can rehearse a job interview out loud, get feedback in Portuguese and review words from the conversation.
+As a dev, I use English every day, whether I’m reading documentation, watching videos or looking for new career opportunities. But being able to follow along in English is a long way from being able to express myself naturally.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/start.png">
   <img src="docs/folonia-demo.gif" width="684" alt="A 14-second simulated technical interview and vocabulary exercise">
 </picture>
 
-The name? I combined **Foloni** with **IA**, Portuguese for AI, and gave the “i” two jobs. 😄
+I came up with the name by combining my last name, **Foloni**, with **IA**, the Portuguese abbreviation for artificial intelligence. Honestly, it was too good a fit to pass up.
 
 ### What do I need for a lesson?
 
