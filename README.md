@@ -2,37 +2,22 @@
 
 **[🇧🇷 Português (Brasil)](#pt-br) · [🇺🇸 English](#english)**
 
-[![Check](https://github.com/folonidev/folonia/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/folonidev/folonia/actions/workflows/check.yml)
-[![CodeQL](https://github.com/folonidev/folonia/actions/workflows/codeql.yml/badge.svg)](https://github.com/folonidev/folonia/actions/workflows/codeql.yml)
-[![MIT](https://img.shields.io/badge/license-MIT-6741d9)](LICENSE)
-[![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB)](pyproject.toml)
-[![Pages](https://img.shields.io/badge/GitHub-Pages-24292f)](https://folonidev.github.io/folonia/)
-
-### [🚀 Abrir a FolonIA](https://folonidev.github.io/folonia/) · [🎬 Ver a demo de 14 segundos](https://raw.githubusercontent.com/folonidev/folonia/main/docs/folonia-demo.mp4)
-
-Criei a FolonIA para democratizar a prática do inglês. Treine uma entrevista, receba dicas em português e revise palavras da aula. Sem assinatura da FolonIA. O Gemini tem cotas e pode gerar cobranças.
-
-**18+ · Experimento para uso profissional.** O vídeo mostra uma aula simulada. Para experimentar sem chave, abra **Ouvir voz**. Antes de conectar uma chave, confira os [termos do Gemini](https://ai.google.dev/gemini-api/terms), a [privacidade](PRIVACY.md) e a [segurança](SECURITY.md).
-
-[Open FolonIA live in your browser](https://folonidev.github.io/folonia/) · [Run locally on your computer](#run-locally)
-
 <a id="pt-br"></a>
 
-## Your AI English teacher
-
-[🚀 Começar no PC](#rodar-no-pc) · [📱 Continuar no celular](docs/pt-BR.md#continuar-no-celular) · [💡 Sugerir melhorias](CONTRIBUTING.md)
+### [🚀 Abrir a FolonIA](https://folonidev.github.io/folonia/)
 
 Oi! Eu sou o **Gabriel Foloni** 👋
 
-Criei a **FolonIA** pra ajudar a democratizar o ensino de inglês. Quero que mais gente consiga praticar inglês de um jeito simples, gastando o mínimo possível.
+Criei a **FolonIA** pra democratizar a prática do inglês. Eu queria treinar no meu ritmo, sem precisar assinar mais um aplicativo.
 
-Pra mim, o inglês é uma língua que conecta o mundo. Quero entender uma palestra sem depender das legendas, ler sobre um assunto que me interessa e conseguir explicar minhas ideias pra alguém do outro lado do planeta.
+Sabe quando você entende uma pergunta em inglês, mas na hora de responder dá aquele branco? 😅 Aqui dá pra ensaiar uma entrevista por voz, receber dicas em português e revisar as palavras que apareceram na conversa.
 
-Eu queria ter alguém com quem praticar inglês no meu ritmo. Alguém que me ajudasse a perceber onde eu erro, a entender o porquê e a tentar de novo até me sentir à vontade. E queria fazer tudo isso sem precisar assinar mais um aplicativo. 😅
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/start.png">
+  <img src="docs/folonia-demo.gif" width="684" alt="Aula simulada de 14 segundos com entrevista técnica e revisão de vocabulário">
+</picture>
 
-Foi assim que comecei a construir o projeto que eu queria ter pra estudar inglês. E resolvi abrir o código pra você também poder estudar do seu jeito.
-
-E o nome? Meu sobrenome é **Foloni**. Juntei com **IA** e deixei o “i” trabalhar em dois empregos. 😄
+E o nome? Juntei **Foloni** com **IA** e deixei o “i” trabalhar em dois empregos. 😄
 
 ### O que preciso pra fazer uma aula?
 
@@ -57,7 +42,9 @@ Com o login Google, você pode optar por guardar a chave criptografada no Supaba
 >
 > O áudio vai ao Google. A FolonIA guarda as falas em texto e envia a aula ao servidor para revisão. O Gemini pode receber a transcrição inteira. Na faixa gratuita, o Google pode usar conteúdo para melhorar os produtos, inclusive com revisão humana. Use dados fictícios.
 >
-> Os termos do Google restringem o uso da API a desenvolvedores em contexto profissional ou empresarial e trazem regras de idade e região. No EEE, Reino Unido e Suíça, a disponibilização do aplicativo exige serviços pagos. Confira se seu uso é permitido antes de começar.
+> Os [termos do Gemini](https://ai.google.dev/gemini-api/terms) restringem o uso da API a desenvolvedores em contexto profissional ou empresarial e trazem regras de idade e região. No EEE, Reino Unido e Suíça, a disponibilização do aplicativo exige serviços pagos. Confira se seu uso é permitido antes de começar.
+
+[Privacidade](PRIVACY.md) · [Segurança](SECURITY.md) · [Sugerir melhorias](CONTRIBUTING.md)
 
 ### Bora falar inglês?
 
@@ -104,6 +91,11 @@ A importação substitui o progresso de visitante neste navegador. Exporte uma c
 
 ### Por que construí assim?
 
+[![Check](https://github.com/folonidev/folonia/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/folonidev/folonia/actions/workflows/check.yml)
+[![CodeQL](https://github.com/folonidev/folonia/actions/workflows/codeql.yml/badge.svg)](https://github.com/folonidev/folonia/actions/workflows/codeql.yml)
+[![MIT](https://img.shields.io/badge/license-MIT-6741d9)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB)](pyproject.toml)
+
 Queria falar com a IA sem passar o áudio pelo meu servidor. Aprendi a separar o envio de voz da emissão de tokens temporários. Também escolhi salvar a transcrição antes de pedir a revisão. Se a IA falhar nessa etapa, ainda dá para reler a conversa.
 
 **Limites atuais** · A aula em andamento não muda de dispositivo. A voz depende de internet e da disponibilidade do modelo. Históricos extensos podem atingir o limite de armazenamento por envio. O nível é uma estimativa. [Veja o diagrama e as decisões técnicas](docs/architecture.md#what-runs-where).
@@ -129,27 +121,20 @@ Abra [http://127.0.0.1:8000](http://127.0.0.1:8000), salve seu perfil e conecte 
 
 <a id="english"></a>
 
-## Your AI English teacher
-
-[🇧🇷 Ler em português](#pt-br) · [🚀 Get started](#run-locally) · [💡 Contribute](CONTRIBUTING.md)
-
-[🎬 Watch a simulated lesson in 14 seconds](https://raw.githubusercontent.com/folonidev/folonia/main/docs/folonia-demo.mp4) · [Privacy](PRIVACY.md#english) · [Security](SECURITY.md#english)
-
-**18+ · Professional experiment.** The [Gemini terms](https://ai.google.dev/gemini-api/terms) restrict use to developers working for professional or business purposes and set age and regional requirements. Only paid services may be used when making this app available in the EEA, UK or Switzerland.
+### [🚀 Open FolonIA](https://folonidev.github.io/folonia/)
 
 Hi! I’m **Gabriel Foloni** 👋
 
-I built **FolonIA** to make learning English more accessible. I want more people to have a simple, affordable way to practice English.
+I built **FolonIA** to make English practice more accessible. I wanted to learn at my own pace without another subscription.
 
-To me, English is a language that connects the world. I want to follow a talk without relying on subtitles, read about things I’m curious about, and share my ideas with someone on the other side of the planet.
+Ever understood a question in English and then drawn a blank when it was your turn to speak? 😅 Here you can rehearse a job interview out loud, get feedback in Portuguese and review words from the conversation.
 
-I wanted someone to practice English with at my own pace. Someone who could help me spot my mistakes, understand why I made them, and try again until I felt comfortable. And I wanted to do all that without paying for yet another app subscription. 😅
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/start.png">
+  <img src="docs/folonia-demo.gif" width="684" alt="A 14-second simulated technical interview and vocabulary exercise">
+</picture>
 
-So I started building the English teacher I wished I had. Then I decided to open-source the project so you could learn your way, too.
-
-The name comes from my last name, **Foloni**, and **IA**, the Portuguese abbreviation for AI. The “i” gets to work two jobs. 😄
-
-[🚀 Open FolonIA live on GitHub Pages](https://folonidev.github.io/folonia/) — practice speaking English straight from your browser on desktop or mobile, with Google sign-in, cloud sync, four voice samples, mock interviews, vocabulary quizzes, and light/dark themes. No installation required.
+The name? I combined **Foloni** with **IA**, Portuguese for AI, and gave the “i” two jobs. 😄
 
 ### What do I need for a lesson?
 
@@ -175,6 +160,10 @@ With Google sign-in, you can opt to save your encrypted key in Supabase Vault fo
 > The server processes temporary and saved keys. Privileged administrators can recover saved Vault keys. Use a dedicated key restricted to the Gemini API. For greater control, run locally without signing in.
 >
 > Audio goes directly to Google. FolonIA stores text transcripts and sends the lesson to the server for review. Gemini may receive the entire transcript. Free services can involve product improvement and human review. Use fictional examples.
+>
+> The [Gemini terms](https://ai.google.dev/gemini-api/terms) restrict use to developers working for professional or business purposes and set age and regional requirements. Only paid services may be used when making this app available in the EEA, UK or Switzerland.
+
+[Privacy](PRIVACY.md#english) · [Security](SECURITY.md#english) · [Contribute](CONTRIBUTING.md)
 
 ### Let’s get talking
 
