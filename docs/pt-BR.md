@@ -1,6 +1,6 @@
 # Guia rápido da FolonIA
 
-Experimento profissional para adultos (18+). Use dados fictícios e confira a [privacidade](../PRIVACY.md) e os [termos do Gemini](https://ai.google.dev/gemini-api/terms) antes de conectar a chave.
+Use dados fictícios e confira a [privacidade](../PRIVACY.md) e os [termos do Gemini](https://ai.google.dev/gemini-api/terms) antes de conectar a chave.
 
 Instale o uv e abra a pasta raiz no VS Code com Python e Python Debugger. Pressione F5 e selecione **FolonIA • Iniciar localmente**. A primeira execução requer internet para baixar as dependências. Se o navegador não abrir, acesse http://127.0.0.1:8000. Use exatamente esse endereço, pois a aplicação verifica a origem.
 

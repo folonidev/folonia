@@ -42,7 +42,7 @@ Com o login Google, você pode optar por guardar a chave criptografada no Supaba
 >
 > O áudio vai ao Google. A FolonIA guarda as falas em texto e envia a aula ao servidor para revisão. O Gemini pode receber a transcrição inteira. Na faixa gratuita, o Google pode usar conteúdo para melhorar os produtos, inclusive com revisão humana. Use dados fictícios.
 >
-> Os [termos do Gemini](https://ai.google.dev/gemini-api/terms) restringem o uso da API a desenvolvedores em contexto profissional ou empresarial e trazem regras de idade e região. No EEE, Reino Unido e Suíça, a disponibilização do aplicativo exige serviços pagos. Confira se seu uso é permitido antes de começar.
+> Os [termos do Gemini](https://ai.google.dev/gemini-api/terms) restringem o uso da API a desenvolvedores em contexto profissional ou empresarial e definem restrições regionais. No EEE, Reino Unido e Suíça, a disponibilização do aplicativo exige serviços pagos. Confira se seu uso é permitido antes de começar.
 
 [Privacidade](PRIVACY.md) · [Segurança](SECURITY.md) · [Sugerir melhorias](CONTRIBUTING.md)
 
@@ -161,7 +161,7 @@ With Google sign-in, you can opt to save your encrypted key in Supabase Vault fo
 >
 > Audio goes directly to Google. FolonIA stores text transcripts and sends the lesson to the server for review. Gemini may receive the entire transcript. Free services can involve product improvement and human review. Use fictional examples.
 >
-> The [Gemini terms](https://ai.google.dev/gemini-api/terms) restrict use to developers working for professional or business purposes and set age and regional requirements. Only paid services may be used when making this app available in the EEA, UK or Switzerland.
+> The [Gemini terms](https://ai.google.dev/gemini-api/terms) restrict use to developers working for professional or business purposes and set regional requirements. Only paid services may be used when making this app available in the EEA, UK or Switzerland.
 
 [Privacy](PRIVACY.md#english) · [Security](SECURITY.md#english) · [Contribute](CONTRIBUTING.md)
 

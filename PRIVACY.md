@@ -6,7 +6,7 @@
 
 Eu sou Gabriel Foloni e mantenho a [instalação pública](https://folonidev.github.io/folonia/). Se você usar uma cópia hospedada por outra pessoa, confira quem a administra.
 
-**Antes de começar** use um apelido e exemplos fictícios. Não envie dados pessoais, informações de clientes ou documentos. Este experimento é para adultos (18+) em contexto profissional, sujeito aos [termos do Gemini](https://ai.google.dev/gemini-api/terms). O Google pode usar conteúdo de serviços gratuitos para melhorar produtos, inclusive com revisão humana. Confira as restrições da sua região. Na União Europeia e demais países do EEE, Reino Unido e Suíça, a disponibilização do aplicativo exige serviços pagos do Gemini.
+**Antes de começar** use um apelido e exemplos fictícios. Não envie dados pessoais, informações de clientes ou documentos. O uso da API está sujeito aos [termos do Gemini](https://ai.google.dev/gemini-api/terms). O Google pode usar conteúdo de serviços gratuitos para melhorar produtos, inclusive com revisão humana. Confira as restrições da sua região. Na União Europeia e demais países do EEE, Reino Unido e Suíça, a disponibilização do aplicativo exige serviços pagos do Gemini.
 
 | O que você faz | O que acontece |
 | --- | --- |
@@ -29,7 +29,7 @@ O operador pode acessar o conteúdo armazenado no servidor. GitHub, Supabase e G
 
 ## English
 
-I’m Gabriel Foloni, maintainer of the public site. Other deployments have their own operators. This experiment is for adults (18+) in a professional context. Check the [Gemini terms](https://ai.google.dev/gemini-api/terms) and applicable regions. Only paid Gemini services may be used when making the app available in the EEA, UK or Switzerland. Free services may involve product improvement and human review. Use fictional examples and a nickname. Keep personal and confidential data out of prompts and speech.
+I’m Gabriel Foloni, maintainer of the public site. Other deployments have their own operators. Check the [Gemini terms](https://ai.google.dev/gemini-api/terms) and applicable regions. Only paid Gemini services may be used when making the app available in the EEA, UK or Switzerland. Free services may involve product improvement and human review. Use fictional examples and a nickname. Keep personal and confidential data out of prompts and speech.
 
 - GitHub Pages serves the site. Browser caches include static assets and voice samples. Guest progress lives in IndexedDB on Pages or SQLite linked to a cookie locally. Google login uses Supabase Auth, including ID and email, a persistent browser session and separate cloud progress.
 - The server processes your Gemini key. A temporary encrypted credential lives in tab memory for up to one hour on Pages. Locally, guest keys stay in server memory for up to one idle hour. Environment keys persist separately. Optional account storage uses Vault encryption, a reference and a four-character suffix. Privileged administrators and the backend can recover saved keys and access server data.
