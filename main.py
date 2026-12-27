@@ -51,10 +51,21 @@ async def secure(request: Request, call_next):
             request.method != "GET" and request.headers.get("origin") != settings.origin
         ):
             return JSONResponse({}, 403)
+        if request.method == "POST":
+            limit = {"/api/import": 6000000, "/api/finish": 500000}.get(path, 64000)
+            size = request.headers.get("content-length", "")
+            if not size.isdecimal() or len(size) > 9 or int(size) > limit:
+                return JSONResponse({"detail": "Tamanho inválido."}, 413)
         token, v = identify(request)
         request.state.visitor = v
         if v.lock.locked():
             return JSONResponse({"detail": "Operação em andamento."}, 409)
+        if request.method == "POST" and not v.allow(path):
+            return JSONResponse(
+                {"detail": "Muitas solicitações. Aguarde um minuto."},
+                429,
+                headers={"Retry-After": "60"},
+            )
         async with v.lock:
             response = await call_next(request)
         if path == "/api/data" and request.method == "DELETE":
@@ -81,7 +92,11 @@ async def secure(request: Request, call_next):
     else:
         response = await call_next(request)
     response.headers["Content-Security-Policy"] = (
-        f"default-src 'self'; connect-src 'self' wss://generativelanguage.googleapis.com {settings.supabase_url}; frame-ancestors 'none'; base-uri 'none'"
+        f"default-src 'self'; connect-src 'self' wss://generativelanguage.googleapis.com {settings.supabase_url}; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'"
+    )
+    response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers["Permissions-Policy"] = (
+        "camera=(), geolocation=(), microphone=(self)"
     )
     response.headers["X-Content-Type-Options"] = "nosniff"
     return response

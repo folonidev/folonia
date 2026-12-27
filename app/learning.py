@@ -12,7 +12,7 @@ def context(student: Student, history: list[dict], lesson: dict) -> str:
     reports = [x["report"] for x in history if x.get("report")]
     errors = Counter(c["category"] for r in reports for c in r["corrections"])
     data = {
-        "profile": student.profile,
+        "profile": {k: v for k, v in student.profile.items() if k != "name"},
         "lesson": lesson,
         "errors": errors.most_common(5),
         "previous": [(r["summary"][:350], r["next_step"][:250]) for r in reports[:3]],

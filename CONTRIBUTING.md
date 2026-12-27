@@ -11,3 +11,5 @@ Para enviar código, faça um fork, siga o [guia local](README.md#rodar-no-pc) e
 Feedback on confusing exercises, translations and first-time setup is welcome. Please use fictional examples and keep API keys, personal conversations and database files private.
 
 To contribute code, fork the project, follow the [local setup guide](README.md#run-locally) and run `uv run python -m pytest`. Describe what changed and how to try it in your pull request.
+
+[Convivência / Conduct](CODE_OF_CONDUCT.md) · [Relatos privados / Private security reports](SECURITY.md) · [Privacidade / Privacy](PRIVACY.md)

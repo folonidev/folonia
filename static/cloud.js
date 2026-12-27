@@ -150,7 +150,7 @@ function context(data, lesson) {
     }
   }
   return {
-    profile: data.profile,
+    profile: { ...data.profile, name: undefined },
     lesson,
     previous: reports.slice(0, 3).map(
       (r) => [r.summary.slice(0, 350), r.next_step.slice(0, 250)],

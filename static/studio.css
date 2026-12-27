@@ -175,3 +175,9 @@ input:focus,select:focus,textarea:focus {box-shadow:0 0 0 6px var(--soft)}
  :is(#words,#history)>div>p:only-child::before {animation:groove 3s ease-in-out infinite}
  body,header,.setup form,article,#account {transition:background-color .35s,color .25s}
 }
+#terms {
+ margin:auto;background:var(--paper);color:var(--ink);border-radius:26px;
+ max-width:min(94vw,540px);max-height:90dvh;padding:clamp(20px,4vw,32px)
+}
+#terms::backdrop {background:#140a37ba}
+#terms button {margin:4px 0}

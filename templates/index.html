@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 {% if cloud_url %}<meta name="supabase-url" content="{{ cloud_url }}">
 <meta name="supabase-key" content="{{ public_key }}">
-{% if deployment == "pages" %}<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' wss://generativelanguage.googleapis.com {{ cloud_url }}; base-uri 'none'; object-src 'none'"><meta name="referrer" content="no-referrer">{% endif %}
+{% if deployment == "pages" %}<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' wss://generativelanguage.googleapis.com {{ cloud_url }}; base-uri 'none'; object-src 'none'; form-action 'self'"><meta name="referrer" content="no-referrer">{% endif %}
 <meta name="deployment" content="{{ deployment }}">{% endif %}
 <title>FolonIA · Your AI English teacher</title>
 <meta name="theme-color" content="#faf8ff">
@@ -29,6 +29,16 @@
 <button id="theme"><span class="to-dark">☾ <span>Tema escuro</span></span><span class="to-light">☀ <span>Tema claro</span></span></button>
 </header>
 <div id="notice" role="status" hidden></div>
+<dialog id="terms" aria-labelledby="termsTitle">
+<form method="dialog">
+<small>GEMINI · 18+</small><h2 id="termsTitle">Antes de conectar</h2>
+<p>Este projeto experimental é para adultos em contexto profissional. Use um apelido e pratique com situações fictícias.</p>
+<p>O servidor processa sua chave. Seu áudio vai ao Google. O perfil, o contexto e as falas podem ser enviados ao Gemini. Na faixa gratuita, o Google pode usar os dados para melhorar produtos e permitir revisão humana.</p>
+<p>Não envie dados pessoais ou sigilosos. Verifique se seu uso e região são permitidos. Pode haver cobrança no seu projeto.</p>
+<p><a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noreferrer">Termos do Gemini ↗</a> · <a href="https://github.com/folonidev/folonia/blob/main/PRIVACY.md" target="_blank" rel="noreferrer">Privacidade ↗</a></p>
+<button value="cancel">Cancelar</button>
+<button value="accept" class="primary">Tenho 18+ e li os termos</button>
+</form></dialog>
 <main class="mx-auto max-w-4xl px-5 py-10">
 <section id="loading" class="text-center" role="status" aria-live="polite">
 {% with location='loading' %}{% include 'avatar.html' %}{% endwith %}
@@ -40,7 +50,7 @@
 <div class="grid md:grid-cols-2 gap-8 items-center">
 <div class="hero"><small>ENGLISH STUDIO</small><h1>Seu inglês<br><span>ganha voz.</span></h1><p>Converse em inglês no seu ritmo e receba dicas a cada aula.</p>
 <div class="stage"><i aria-hidden="true"></i>{% with location='settings' %}{% include 'avatar.html' %}{% endwith %}<b aria-hidden="true">Hey!</b><b aria-hidden="true">Let’s go!</b></div>
-<p>Use fones e permita o microfone. A IA precisa de internet. O áudio vai ao Google. <span id="privacy">A transcrição fica no servidor local.</span></p></div>
+<p>Para adultos (18+). Use fones e permita o microfone. A IA precisa de internet. O áudio vai ao Google. <span id="privacy">A transcrição fica no servidor local.</span></p></div>
 <div class="setup"><div id="account" hidden>
 <div><strong id="identity">Perfil de visitante</strong><p id="syncInfo"></p></div>
 <div>
@@ -67,7 +77,7 @@
 </dialog>
 <form id="profile">
 <h2>Seu perfil</h2>
-<label>Como podemos chamar você?<input required name="name" maxlength="50" placeholder="Seu nome"></label>
+<label>Como podemos chamar você? Use um apelido.<input required name="name" maxlength="50" placeholder="Seu apelido"></label>
 <label>Objetivo<input name="goal" maxlength="300" placeholder="Ex. Trabalhar no exterior"></label>
 <label>Nível inicial · faça a avaliação depois<select name="level">
 {% for l in ['Iniciante','Básico','Intermediário','Intermediário avançado','Avançado','Proficiente'] %}
@@ -83,6 +93,7 @@
 <button class="primary">Salvar perfil →</button></form>
 <form id="keyForm"><h2>Conectar Gemini</h2>
 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Obter chave no Google AI Studio ↗</a>
+<p class="text-sm">18+ · Use uma chave exclusiva e restrita à API do Gemini. O servidor processa a chave. Administradores com acesso privilegiado podem ler uma chave salva no Vault. <a href="https://github.com/folonidev/folonia/blob/main/PRIVACY.md" target="_blank" rel="noreferrer">Privacidade ↗</a></p>
 <label>Chave de API<input type="password" required autocomplete="off" maxlength="256" placeholder="Cole para conectar ou trocar"></label>
 <label id="saveOption" hidden><input type="checkbox" id="saveKey"> Salvar chave na minha conta</label>
 <p id="saveHint" class="text-sm" hidden>Ao marcar, a nova chave substitui a anterior após validação e fica disponível nos seus dispositivos. Desmarcada, vale só nesta aba por até uma hora.</p>
@@ -117,7 +128,7 @@
 <label>Tipo de entrevista<select name="focus"><option>RH</option><option>Comportamental</option><option>Técnica</option></select></label>
 </div>
 <label>Contexto da vaga (opcional)<textarea name="details" rows="4" maxlength="1500" placeholder="Informe responsabilidades, requisitos ou habilidades que deseja treinar."></textarea></label>
-<p>Esses dados vão para o Gemini e ficam no histórico local. Evite informações confidenciais.</p>
+<p>Esses dados vão para o Gemini e ficam no histórico da conta ou do visitante. Evite informações confidenciais.</p>
 <p>A FolonIA fará uma pergunta por vez em inglês. As correções ficam para o final, mesmo se você escolheu recebê-las durante as aulas. Clique em Encerrar para solicitar a revisão em português.</p>
 <button class="primary">Iniciar entrevista por voz →</button>
 </form></section>

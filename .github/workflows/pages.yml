@@ -27,6 +27,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+      - run: python3 -m scripts.check_secrets dist
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

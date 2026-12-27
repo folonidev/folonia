@@ -114,6 +114,10 @@ def main():
             assert "promoção" in page.inner_text(".choice.wrong")
             page.click('[data-page="home"]')
             page.click('[data-mode="Aula guiada"]')
+            page.click("#terms [value=cancel]")
+            assert not connections
+            page.click('[data-mode="Aula guiada"]')
+            page.click("#terms [value=accept]")
             page.wait_for_selector("#log p")
             assert packets and "Hi!" in page.inner_text("#log")
             page.click("#mic")

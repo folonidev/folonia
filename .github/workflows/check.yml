@@ -8,6 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
+      - run: python3 -m scripts.check_secrets
       - run: uv sync --locked
       - run: uv run ruff check .
       - run: uv run ruff format --check .

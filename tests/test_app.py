@@ -256,3 +256,16 @@ def test_guest_restore_atomic_and_isolated(client):
     client.cookies.clear()
     client.cookies.set("folonia", original)
     assert client.get("/api/data").json()["history"] == backup["history"]
+
+
+def test_request_limits(client, monkeypatch):
+    import time
+    from types import SimpleNamespace
+
+    monkeypatch.setattr(
+        "app.sessions.time", SimpleNamespace(monotonic=lambda: 120, time=time.time)
+    )
+    assert client.post("/api/key", json={"key": "a" * 65000}).status_code == 413
+    for _ in range(6):
+        assert client.post("/api/key", json={"key": key}).is_success
+    assert client.post("/api/key", json={"key": key}).status_code == 429

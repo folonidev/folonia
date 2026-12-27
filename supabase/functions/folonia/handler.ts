@@ -23,6 +23,7 @@ async function userId(request: Request) {
   }
   const res = await fetch(url + "/auth/v1/user", {
     headers: { authorization, apikey: service },
+    signal: AbortSignal.timeout(10000),
   });
   if (!res.ok) throw new Failure("Entre novamente com o Google.", 401);
   const user = await res.json();
@@ -33,23 +34,106 @@ async function userId(request: Request) {
   return user.id as string;
 }
 
-async function account(
+function account(
   id: string | null,
   operation: string,
   payload: object = {},
 ) {
   if (!id) throw new Failure("Entre com o Google.", 401);
-  const res = await fetch(url + "/rest/v1/rpc/folonia_account", {
+  return rpc("folonia_account", { account_id: id, operation, payload });
+}
+
+async function rpc(name: string, data: object) {
+  const res = await fetch(url + "/rest/v1/rpc/" + name, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       apikey: service,
       Authorization: "Bearer " + service,
     },
-    body: JSON.stringify({ account_id: id, operation, payload }),
+    body: JSON.stringify(data),
+    signal: AbortSignal.timeout(10000),
   });
   if (!res.ok) throw new Failure("Falha ao acessar a conta.", 502);
   return res.json();
+}
+
+async function budget(scope: string, capacity: number) {
+  if (await rpc("folonia_allow", { scope_key: scope, capacity }) !== true) {
+    console.warn("folonia.rate_limited");
+    throw new Failure("Muitas solicitações. Tente em um minuto.", 429);
+  }
+}
+
+// Do not persist identifiers, credentials or client-provided IP headers.
+async function throttle(id: string | null, input: Input) {
+  const action = input.action;
+  if (!id && !["key", "start", "review", "quiz"].includes(String(action))) {
+    throw new Failure("Entre com o Google.", 401);
+  }
+  const group = action === "key"
+    ? "key"
+    : ["start", "review", "quiz"].includes(String(action))
+    ? "ai"
+    : "data";
+  if (!id) await budget("guests", 180);
+  const subject = id ??
+    (action === "key" && object(input.body) ? input.body.key : input.ticket);
+  if (typeof subject !== "string" || subject.length > 1024) {
+    throw new Failure("Credencial inválida.", 400);
+  }
+  const signer = await crypto.subtle.importKey(
+    "raw",
+    encoder.encode(env("SESSION_KEY")),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+  const digest = await crypto.subtle.sign(
+    "HMAC",
+    signer,
+    encoder.encode(JSON.stringify(["limits", !!id, subject])),
+  );
+  await budget(
+    group + ":" + btoa(String.fromCharCode(...new Uint8Array(digest))),
+    group === "key" ? 6 : group === "ai" ? 20 : 90,
+  );
+}
+
+async function readInput(req: Request) {
+  const max = 6000000;
+  const tooLarge = new Failure("Dados muito grandes. Exporte uma cópia.", 413);
+  if (Number(req.headers.get("content-length")) > max) throw tooLarge;
+  const reader = req.body?.getReader();
+  if (!reader) throw new Failure("Dados inválidos.");
+  let size = 0, raw = "";
+  const decoder = new TextDecoder();
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > max) {
+      await reader.cancel();
+      throw tooLarge;
+    }
+    raw += decoder.decode(value, { stream: true });
+  }
+  let input;
+  try {
+    input = JSON.parse(raw + decoder.decode());
+  } catch {
+    throw new Failure("JSON inválido.");
+  }
+  if (!object(input) || typeof input.action !== "string") {
+    throw new Failure("Dados inválidos.");
+  }
+  const limit = input.action === "save"
+    ? max
+    : input.action === "review"
+    ? 500000
+    : 64000;
+  if (size > limit) throw tooLarge;
+  return input;
 }
 
 // A short-lived encrypted envelope avoids storing guest keys across edge isolates.
@@ -226,18 +310,20 @@ export async function handler(req: Request) {
       req.method !== "POST" ||
       !req.headers.get("content-type")?.startsWith("application/json")
     ) throw new Failure("Requisição inválida.", 405);
-    const raw = await req.text();
-    if (raw.length > 6000000) {
-      throw new Failure("Progresso muito grande. Exporte uma cópia.", 413);
+    if (!service || !url || !env("SESSION_KEY")) {
+      throw new Failure("Backend sem configuração completa.", 503);
     }
-    const input = JSON.parse(raw);
-    if (!object(input)) throw new Failure("Dados inválidos.");
-    const result = await dispatch(await userId(req), input);
+    const input = await readInput(req);
+    const id = await userId(req);
+    await throttle(id, input);
+    const result = await dispatch(id, input);
     return Response.json(result, { headers });
   } catch (e) {
     const err = e instanceof Failure
       ? e
       : new Failure("Falha ao processar a solicitação.", 502);
+    if (err.status >= 500) console.error("folonia.backend_error", err.status);
+    if (err.status === 429) Object.assign(headers, { "Retry-After": "60" });
     return Response.json({ detail: err.message }, {
       headers,
       status: err.status,

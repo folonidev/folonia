@@ -35,3 +35,15 @@ def test_preview_without_supabase(tmp_path):
     assert html.count("data-voice=") == 4
     assert len(list(out.rglob("*.mp3"))) == 4
     assert not (out / "static/cloud.js").exists()
+
+
+def test_public_artifact_guard(tmp_path):
+    from scripts.check_secrets import unsafe
+
+    file = tmp_path / "app.js"
+    file.write_text("sb_publishable_demo")
+    assert not unsafe(file)
+    for prefix in ["sb_secret_", "AIza", "SESSION_KEY="]:
+        file.write_text(prefix + "x" * 40)
+        assert unsafe(file)
+    assert unsafe(tmp_path / ".env")

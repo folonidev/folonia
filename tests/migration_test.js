@@ -22,6 +22,7 @@ Deno.test("Account RPC permissions, concurrent updates and credential lifecycle"
       "supabase/migrations/202612260001_folonia.sql",
     );
     await db.exec(sql.replace(/^create extension .*;$/m, ""));
+    await db.exec(await Deno.readTextFile("supabase/migrations/202612270001_limits.sql"));
     await db.exec(`
    do $$
     declare
@@ -33,6 +34,14 @@ Deno.test("Account RPC permissions, concurrent updates and credential lifecycle"
      assert not has_function_privilege('authenticated','public.folonia_account(uuid,text,jsonb)','execute');
      assert not has_function_privilege('anon','public.folonia_account(uuid,text,jsonb)','execute');
      assert has_function_privilege('service_role','public.folonia_account(uuid,text,jsonb)','execute');
+     assert not has_function_privilege('authenticated','public.folonia_allow(text,integer)','execute');
+     assert not has_function_privilege('anon','public.folonia_allow(text,integer)','execute');
+     assert has_function_privilege('service_role','public.folonia_allow(text,integer)','execute');
+     assert public.folonia_allow('first',1);
+     assert not public.folonia_allow('first',1);
+     assert public.folonia_allow('second',1);
+     update folonia_private.budgets set minute=now()-interval '2 minutes';
+     assert public.folonia_allow('first',1);
      insert into auth.users values(u),(other_user);
      revision:=public.folonia_account(u,'read')->'revision';
      res:=public.folonia_account(u,'save',jsonb_build_object('revision',revision,'data','{}'::jsonb));
@@ -50,6 +59,12 @@ Deno.test("Account RPC permissions, concurrent updates and credential lifecycle"
      delete from auth.users where id=u;
      assert (select count(*) from vault.secrets)=0;
     end $$;`);
+    const checks = await db.query(await Deno.readTextFile("scripts/verify_supabase.sql"));
+    // The test uses a Vault stand-in instead of the managed extension.
+    const {vault_installed, ...permissions} = checks.rows[0];
+    if (vault_installed || !Object.values(permissions).every(v => v === true)) {
+      throw Error("Database permissions check failed");
+    }
   } finally {
     await db.close();
   }

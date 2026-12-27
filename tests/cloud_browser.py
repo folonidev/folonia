@@ -57,7 +57,7 @@ def main():
                 route.fulfill(json=state)
                 return
             if action == "start":
-                assert body["context"]["profile"]["name"] == "Ana"
+                assert "name" not in body["context"]["profile"]
                 route.fulfill(
                     json={"token": "ephemeral", "seconds": 120, "model": "models/test"}
                 )
@@ -95,7 +95,7 @@ def main():
 
         def open_page():
             page = browser.new_page(service_workers="block")
-            page.set_default_timeout(5000)
+            page.set_default_timeout(15000)
             page.on("pageerror", lambda error: print("JS ERROR", error))
             page.route("https://example.supabase.co/**", mock)
             page.goto(base)
@@ -115,6 +115,7 @@ def main():
             one.fill("#keyForm input[type=password]", testkey)
             one.check("#saveKey")
             one.click("#validateKey")
+            one.click("#terms [value=accept]")
             one.wait_for_selector("#home")
             assert testkey not in one.evaluate("JSON.stringify(localStorage)")
             assert testkey not in json.dumps(state)

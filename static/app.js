@@ -16,6 +16,20 @@ async function api(path,body,method=body?'POST':'GET'){
  if(!r.ok)throw Error(data.detail||'Confira o endereço configurado em ORIGIN.')
  return data
 }
+let accepted = false
+function confirmTerms(){
+ if(accepted)return Promise.resolve(true)
+ const dialog=$('#terms')
+ if(dialog.open)return Promise.resolve(false)
+ dialog.returnValue=''
+ return new Promise(resolve=>{
+  dialog.addEventListener('close',()=>{
+   accepted=dialog.returnValue==='accept'
+   resolve(accepted)
+  },{once:true})
+  dialog.showModal()
+ })
+}
 let preview
 const previewButton=$('#preview'),previewStatus=$('#previewStatus')
 function cancelPreview(){
@@ -84,6 +98,7 @@ function practice(){
    const button=e.currentTarget
    button.disabled=true
    try{
+    if(!await confirmTerms())return
     await api('prepare',{word})
     if(!$('#practice').hidden)await refresh('practice')
    }finally{button.disabled=false}
@@ -123,7 +138,7 @@ function practice(){
 function render(){
  const {profile:p,key,history,cards}=state
  for(const [name,value] of Object.entries(p))profile.elements[name].value=value
- $('#keyStatus').textContent=key?'Chave configurada · '+key:'A chave fica em memória por até 1 h de inatividade.'
+ $('#keyStatus').textContent=key?'Chave configurada · '+key:cloud.remote()?'A chave temporária vale nesta aba por até 1 hora.':'A chave informada fica em memória por até 1 h de inatividade.'
  const signed=!!cloud.account
  $('#guestBackup').hidden=signed
  $('#export').disabled=!p.name
@@ -206,6 +221,7 @@ $('#keyForm').onsubmit=e=>{
  if(save&&state.suffix&&!confirm('Substituir a chave salva em todos os dispositivos?'))return
  e.target.reset()
  run(async()=>{
+  if(!await confirmTerms())return
   notify('Validando com o Google…')
   await api('key',{key,save})
   await refresh()
@@ -264,6 +280,7 @@ function startLesson(body){
  if(active)return
  run(async()=>{
   if(!state.key){show('settings');throw Error('Conecte sua chave primeiro.')}
+  if(!await confirmTerms())return
   active=true
   show('live')
   try{

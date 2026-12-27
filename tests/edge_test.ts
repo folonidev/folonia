@@ -34,7 +34,13 @@ Deno.test("User binding, guest isolation, key validation and replacement", async
   globalThis.fetch = async (target, options) => {
     const path = String(target);
     const headers = new Headers(options?.headers);
+    if (path.endsWith("/folonia_allow")) {
+      assert(headers.get("Authorization") === "Bearer fake-backend");
+      assert(!String(options?.body).includes("example_key"));
+      return Response.json(true);
+    }
     if (path.endsWith("/user")) {
+      assert(headers.get("apikey") === "fake-backend");
       const id = headers.get("Authorization")?.split(" ")[1];
       if (id !== "one" && id !== "two") {
         return new Response(null, { status: 401 });
@@ -87,6 +93,25 @@ Deno.test("User binding, guest isolation, key validation and replacement", async
     assert((await call("start", "", { voice: "Kore" }, guest.ticket)).ok);
     assert(!(await call("start", "two", { voice: "Kore" }, guest.ticket)).ok);
     assert((await call("remove", "one")).ok && !saved.size);
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+
+Deno.test("Oversized requests rejected before RPC and exhausted budgets stop Gemini calls", async () => {
+  const original = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = (target) => {
+    calls++;
+    assert(String(target).endsWith("/folonia_allow"));
+    return Promise.resolve(Response.json(false));
+  };
+  try {
+    assert((await call("key", "", { key: "á".repeat(33000) })).status === 413);
+    assert(calls === 0);
+    const denied = await call("key", "", { key: "example_key_1234" });
+    assert(denied.status === 429 && denied.headers.get("Retry-After") === "60");
+    assert(Number(calls) === 1);
   } finally {
     globalThis.fetch = original;
   }
