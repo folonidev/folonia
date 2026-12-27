@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf8ff">
+<meta name="description" content="Pratique inglês com a FolonIA. Conheça as vozes e experimente uma questão de vocabulário sem cadastro.">
+<title>FolonIA · Sua professora de inglês com IA</title>
+<link rel="icon" href="static/folonia.svg">
+<script src="static/theme.js"></script>
+<link rel="stylesheet" href="static/style.css">
+<style>
+main{max-width:990px;margin:auto;padding:30px 5% 60px}
+.intro{display:grid;align-items:center;gap:20px}
+h1 span{color:#a1ffdf}
+.hero a{display:inline-block;border-radius:28px;text-decoration:none}
+#voices{display:flex;gap:8px;flex-wrap:wrap}
+#voices button{border:1px solid var(--line);color:var(--accent)}
+#voices button[aria-pressed=true]{background:var(--accent);color:var(--paper)}
+#voices button:focus-visible{outline-offset:1px}
+footer{padding:24px 0}
+@media(min-width:720px){.intro{grid-template-columns:1.6fr 1fr}}
+</style>
+</head>
+<body>
+<header class="flex items-center justify-between flex-wrap gap-3">
+<strong class="brand flex items-center gap-2"><img width="40" alt="" src="static/folonia.svg"><span>Folon<b>IA</b><span class="tagline">Sua professora de inglês com IA</span></span></strong>
+<button id="theme"><span class="to-dark">☾ Tema escuro</span><span class="to-light">☀ Tema claro</span></button>
+</header>
+<main>
+<div class="hero intro">
+<div><small>PRÉVIA INTERATIVA</small>
+<h1>Seu inglês<br><span>ganha voz.</span></h1>
+<p>Treine para uma entrevista, entenda aquela expressão da sua série favorita ou ensaie o que dizer no aeroporto. Você escolhe o próximo desafio.</p>
+<a class="primary" href="https://github.com/folonidev/folonia#rodar-no-pc">Usar a FolonIA no meu PC →</a></div>
+<svg class="persona" role="img" aria-label="FolonIA" viewBox="0 0 280 240" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <radialGradient id="aura-home" cx=".28" cy=".15" r=".94">
+  <stop stop-color="#ecff82"/><stop offset=".3" stop-color="#54f7d5"/><stop offset=".65" stop-color="#5596ff"/><stop offset=".86" stop-color="#9452fc"/><stop offset="1" stop-color="#fa82cf"/>
+ </radialGradient>
+</defs>
+<g class="float">
+ <g transform="rotate(-7 140 120)">
+ <path fill="url(#aura-home)" d="M43 118C37 53 80 21 138 26C188 30 237 59 235 120Q234 176 179 192L129 222Q116 228 118 211L119 197Q49 193 43 118Z"/>
+ <path d="M69 79Q83 49 127 44" fill="none" stroke="white" stroke-opacity=".58" stroke-width="7" stroke-linecap="round"/>
+ <rect x="64" y="77" width="152" height="89" rx="44" fill="#19153f" stroke="#c9f9ff" stroke-width="3"/>
+ <g class="eyes" fill="#95ffdc"><rect x="94" y="98" width="17" height="38" rx="9"/><rect x="169" y="98" width="17" height="38" rx="9"/></g>
+ <path class="smile" d="M125 128q15 19 30 0" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>
+ <g fill="#f989c9"><ellipse cx="95" cy="144" rx="10" ry="4"/><ellipse cx="185" cy="144" rx="10" ry="4"/></g>
+ </g>
+ <g fill="none" stroke-linecap="round" stroke-width="8">
+ <path stroke="#6feaca" d="M15 114v12m14-27v42m222-42v42m14-27v12"/>
+ <path stroke="#ff99d5" d="M41 43l-10-9m25-4-3-13M225 184l10 8"/>
+ </g>
+ <path fill="#ffdb62" d="M222 7Q224 32 248 34Q225 38 222 61Q218 37 196 34Q219 31 222 7M57 172q2 17 18 19-16 2-18 19-2-17-18-19 16-2 18-19"/>
+</g>
+</svg>
+</div>
+<article>
+<small>01 · DÊ O PLAY</small>
+<h2>Qual voz combina com você?</h2>
+<p>Ouça as quatro vozes da FolonIA. Aqui você não precisa de cadastro, chave nem microfone.</p>
+<div id="voices"><button aria-pressed="false" data-voice="Kore">▶ Kore</button><button aria-pressed="false" data-voice="Aoede">▶ Aoede</button><button aria-pressed="false" data-voice="Puck">▶ Puck</button><button aria-pressed="false" data-voice="Charon">▶ Charon</button></div>
+<p id="status" role="status"></p>
+</article>
+<article id="quiz">
+<small>02 · SUA VEZ</small>
+<h2 lang="en">I got a new job at a bank.</h2>
+<p>O que significa <strong>job</strong> nessa frase?</p>
+<button class="choice">A · Salário</button>
+<button class="choice" id="answer">B · Emprego</button>
+<button class="choice">C · Promoção</button>
+<p role="status" id="feedback"></p>
+</article>
+<footer>
+<h2>Quer continuar?</h2>
+<p>Esta prévia roda no GitHub Pages. As aulas por voz e as revisões personalizadas estão disponíveis na versão que você instala no computador com sua chave do Gemini.</p>
+<a href="https://github.com/folonidev/folonia#pt-br">Conheça o projeto</a> · <a href="https://github.com/folonidev/folonia#english" lang="en">Read in English</a>
+</footer>
+</main>
+<script>
+const player=new Audio()
+let current
+function reset(){
+ if(current)current.setAttribute('aria-pressed','false')
+ current=null
+ document.querySelector('#status').textContent=''
+}
+player.onended=reset
+for(const button of document.querySelectorAll('[data-voice]')){
+ button.onclick=async()=>{
+  const stop=button===current
+  player.pause()
+  reset()
+  if(stop)return
+  current=button
+  button.setAttribute('aria-pressed','true')
+  player.src='static/voices/'+button.dataset.voice+'.mp3'
+  document.querySelector('#status').textContent='Ouvindo '+button.dataset.voice+' · Clique de novo para parar.'
+  try{await player.play()}catch(e){
+   if(e.name!=='AbortError'){reset();document.querySelector('#status').textContent='Não foi possível reproduzir o áudio.'}
+  }
+ }
+}
+for(const option of document.querySelectorAll('.choice')){
+ option.onclick=()=>{
+  const answer=document.querySelector('#answer')
+  for(const button of document.querySelectorAll('.choice'))button.disabled=true
+  answer.classList.add('right')
+  if(option!==answer)option.classList.add('wrong')
+  document.querySelector('#feedback').textContent=(option===answer?'Acertou! ':'Quase! ')+
+   '“I got a new job” significa “Consegui um novo emprego”. Salário é “salary” e promoção é “promotion”.'
+ }
+}
+</script>
+</body></html>

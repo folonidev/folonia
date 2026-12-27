@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+ <title>FolonIA</title>
+ <rect width="100" height="100" rx="26" fill="#5933de"/>
+ <path fill="#ffffff" d="M23 83V32a12 12 0 0 1 12-12h38a7 7 0 0 1 0 14H38v13h13a7 7 0 0 1 0 14H38v8z"/>
+ <path stroke="#8effdc" stroke-linecap="round" stroke-width="8" d="M68 46v24m12-18v11"/>
+</svg>
