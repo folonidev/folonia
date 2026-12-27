@@ -2,7 +2,6 @@ import resources from "./resources.json" with { type: "json" };
 
 const env = (name: string) => Deno.env.get(name) ?? "";
 const url = env("SUPABASE_URL");
-const service = env("SUPABASE_SERVICE_ROLE_KEY");
 const liveModel = env("LIVE_MODEL") || "gemini-live-1";
 const reviewModel = env("REVIEW_MODEL") || "gemini-3.5-flash-lite";
 const allowed = env("ALLOWED_ORIGINS").split(",").map((x) => x.trim()).filter(
@@ -15,6 +14,26 @@ class Failure extends Error {
   }
 }
 
+// Supabase injects two JSON dictionaries. Never log their contents or parse errors.
+function defaultKey(kind: "secret" | "publishable"): string {
+  const name = kind === "secret"
+    ? "SUPABASE_SECRET_KEYS"
+    : "SUPABASE_PUBLISHABLE_KEYS";
+  try {
+    const key = JSON.parse(env(name))?.default;
+    const prefix = "sb_" + kind + "_";
+    if (
+      typeof key === "string" && key.startsWith(prefix) &&
+      key.length > prefix.length && !/\s/.test(key)
+    ) {
+      return key;
+    }
+  } catch {
+    // A malformed dictionary must not expose its value in the response.
+  }
+  throw new Failure("Credenciais do Supabase indisponíveis.", 503);
+}
+
 async function userId(request: Request) {
   const authorization = request.headers.get("authorization");
   if (!authorization) return null;
@@ -22,7 +41,7 @@ async function userId(request: Request) {
     throw new Failure("Sessão inválida.", 401);
   }
   const res = await fetch(url + "/auth/v1/user", {
-    headers: { authorization, apikey: service },
+    headers: { authorization, apikey: defaultKey("publishable") },
     signal: AbortSignal.timeout(10000),
   });
   if (!res.ok) throw new Failure("Entre novamente com o Google.", 401);
@@ -48,8 +67,7 @@ async function rpc(name: string, data: object) {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      apikey: service,
-      Authorization: "Bearer " + service,
+      apikey: defaultKey("secret"),
     },
     body: JSON.stringify(data),
     signal: AbortSignal.timeout(10000),
@@ -310,7 +328,7 @@ export async function handler(req: Request) {
       req.method !== "POST" ||
       !req.headers.get("content-type")?.startsWith("application/json")
     ) throw new Failure("Requisição inválida.", 405);
-    if (!service || !url || !env("SESSION_KEY")) {
+    if (!url || !env("SESSION_KEY")) {
       throw new Failure("Backend sem configuração completa.", 503);
     }
     const input = await readInput(req);

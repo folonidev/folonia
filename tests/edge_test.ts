@@ -1,7 +1,12 @@
 const origin = "https://example.github.io";
 Deno.env.set("ALLOWED_ORIGINS", origin);
 Deno.env.set("SUPABASE_URL", "https://example.supabase.co");
-Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "fake-backend");
+const secretKeys = JSON.stringify({ default: "sb_secret_test" });
+Deno.env.set("SUPABASE_SECRET_KEYS", secretKeys);
+Deno.env.set(
+  "SUPABASE_PUBLISHABLE_KEYS",
+  JSON.stringify({ default: "sb_publishable_test" }),
+);
 Deno.env.set("SESSION_KEY", btoa("a".repeat(32)));
 const { handler } = await import("../supabase/functions/folonia/handler.ts");
 function assert(ok: unknown) {
@@ -35,12 +40,15 @@ Deno.test("User binding, guest isolation, key validation and replacement", async
     const path = String(target);
     const headers = new Headers(options?.headers);
     if (path.endsWith("/folonia_allow")) {
-      assert(headers.get("Authorization") === "Bearer fake-backend");
+      assert(
+        headers.get("apikey") === "sb_secret_test" &&
+          !headers.has("Authorization"),
+      );
       assert(!String(options?.body).includes("example_key"));
       return Response.json(true);
     }
     if (path.endsWith("/user")) {
-      assert(headers.get("apikey") === "fake-backend");
+      assert(headers.get("apikey") === "sb_publishable_test");
       const id = headers.get("Authorization")?.split(" ")[1];
       if (id !== "one" && id !== "two") {
         return new Response(null, { status: 401 });
@@ -48,6 +56,7 @@ Deno.test("User binding, guest isolation, key validation and replacement", async
       return Response.json({ id, app_metadata: { providers: ["google"] } });
     }
     if (path.endsWith("/auth_tokens")) {
+      assert(!headers.has("apikey") && !headers.has("Authorization"));
       const key = headers.get("x-goog-api-key");
       if (!key || key.startsWith("invalid")) {
         return new Response(null, { status: 403 });
@@ -55,7 +64,10 @@ Deno.test("User binding, guest isolation, key validation and replacement", async
       return Response.json({ name: "temporary" });
     }
     assert(path.endsWith("/folonia_account"));
-    assert(headers.get("Authorization") === "Bearer fake-backend");
+    assert(
+      headers.get("apikey") === "sb_secret_test" &&
+        !headers.has("Authorization"),
+    );
     const { operation, account_id: id, payload } = JSON.parse(
       String(options?.body),
     );
@@ -113,6 +125,36 @@ Deno.test("Oversized requests rejected before RPC and exhausted budgets stop Gem
     assert(denied.status === 429 && denied.headers.get("Retry-After") === "60");
     assert(Number(calls) === 1);
   } finally {
+    globalThis.fetch = original;
+  }
+});
+
+Deno.test("Missing or invalid default key fails closed before any outgoing request", async () => {
+  const original = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = () => {
+    calls++;
+    return Promise.resolve(Response.json(true));
+  };
+  try {
+    for (
+      const value of [
+        "",
+        "{invalid",
+        '{"other":"sb_secret_test"}',
+        '{"default":"sb_publishable_test"}',
+      ]
+    ) {
+      Deno.env.set("SUPABASE_SECRET_KEYS", value);
+      const res = await call("key", "", { key: "example_key_1234" });
+      assert(res.status === 503);
+      assert(
+        (await res.json()).detail === "Credenciais do Supabase indisponíveis.",
+      );
+    }
+    assert(calls === 0);
+  } finally {
+    Deno.env.set("SUPABASE_SECRET_KEYS", secretKeys);
     globalThis.fetch = original;
   }
 });
