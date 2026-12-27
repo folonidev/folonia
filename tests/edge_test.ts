@@ -79,9 +79,9 @@ Deno.test("User binding, guest isolation, key validation and replacement", async
     assert((await res.text()) === '{"suffix":"1234"}');
     assert(!(await call("resolve", "one")).ok);
     assert(
-      (await call("key", "one", { key: "example_key_7890", save: true })).ok,
+      (await call("key", "one", { key: "AQ.example_key_7890", save: true })).ok,
     );
-    assert(saved.get("one") === "example_key_7890");
+    assert(saved.get("one") === "AQ.example_key_7890");
     const guest = await (await call("key", "", { key, save: false })).json();
     assert(guest.ticket && !JSON.stringify(guest).includes(key));
     assert((await call("start", "", { voice: "Kore" }, guest.ticket)).ok);

@@ -148,7 +148,7 @@ async function dispatch(id: string | null, input: Input) {
   const model = "models/" + liveModel;
   if (action === "key") {
     if (
-      typeof body.key !== "string" || !/^[-a-zA-Z0-9_]{10,256}$/.test(body.key)
+      typeof body.key !== "string" || !/^[-a-zA-Z0-9_.]{10,256}$/.test(body.key)
     ) throw new Failure("Chave inválida.");
     if (body.save && !id) throw new Failure("Entre com o Google.", 401);
     await token(body.key, { model }, 120);
