@@ -2,11 +2,11 @@
 
 **[🇧🇷 Português (Brasil)](#pt-br) · [🇺🇸 English](#english)**
 
-### [🎧 Experimentar a FolonIA no GitHub Pages](https://folonidev.github.io/folonia/)
+### [🚀 Acessar a FolonIA agora](https://folonidev.github.io/folonia/)
 
-Ouça as quatro vozes e teste seu vocabulário **sem instalar nada, criar conta ou informar uma chave**. Para fazer aulas personalizadas com o Gemini, [rode a versão completa no PC](#rodar-no-pc).
+**Já está tudo no ar!** Pratique inglês por voz direto do navegador no computador ou no celular — **sem instalar nada e sem assinatura**. Entre com sua conta Google pra salvar seu progresso na nuvem ou teste como visitante.
 
-[Try the interactive preview in your browser](https://folonidev.github.io/folonia/) · [Run the full app on your computer](#run-locally)
+[Open FolonIA live in your browser](https://folonidev.github.io/folonia/) · [Run locally on your computer](#run-locally)
 
 <a id="pt-br"></a>
 
@@ -28,9 +28,9 @@ E o nome? Meu sobrenome é **Foloni**. Juntei com **IA** e deixei o “i” trab
 
 ### O que preciso pra fazer uma aula?
 
-- **Uma conta Google** pra criar sua [chave do Gemini no Google AI Studio](https://aistudio.google.com/apikey).
+- **Uma conta Google** pra entrar na FolonIA (salvando tudo na nuvem) e criar sua [chave do Gemini no Google AI Studio](https://aistudio.google.com/apikey).
 - **Um navegador com internet e microfone** no computador ou celular. Fones ajudam a evitar eco.
-- **A versão completa da FolonIA** para as aulas por voz. [Veja como usar no computador](#rodar-no-pc).
+- **Zero instalação!** É só abrir [folonidev.github.io/folonia](https://folonidev.github.io/folonia/) e começar. *(Se preferir rodar no seu PC, [veja aqui](#rodar-no-pc).)*
 
 **Quanto custa?** A FolonIA é de código aberto e não cobra assinatura. O Google oferece uma faixa gratuita para alguns modelos, com limites de uso. Se você usa um projeto com faturamento ativo, as conversas e revisões podem gerar cobranças. Confira os [limites do seu projeto](https://aistudio.google.com/rate-limit) e os [preços do Gemini](https://ai.google.dev/gemini-api/docs/pricing).
 
@@ -42,7 +42,7 @@ A chave é um código que permite à FolonIA usar o Gemini com a cota do seu pro
 2. Copie a chave e cole em **Ajustes → Conectar Gemini**. Clique em **Validar chave**.
 3. Se preferir experimentar primeiro, deixe **Salvar chave na minha conta** desmarcado. Você pode até testar as vozes em **Ouvir voz** antes de informar a chave.
 
-Quando o login está disponível, você pode optar por guardar a chave criptografada no Supabase Vault e usá-la em outros dispositivos. Dá pra trocar ou remover a chave em **Ajustes**. Se ela aparecer em um print ou repositório público, revogue-a no AI Studio e crie outra. [Guia de chaves do Google](https://ai.google.dev/gemini-api/docs/api-key).
+Com o login Google, você pode optar por guardar a chave criptografada no Supabase Vault e usá-la em qualquer dispositivo. Dá pra trocar ou remover a chave quando quiser em **Ajustes**. Se ela aparecer em um print ou repositório público, revogue-a no AI Studio e crie outra. [Guia de chaves do Google](https://ai.google.dev/gemini-api/docs/api-key).
 
 > **Privacidade em poucas palavras**  
 > Use uma instalação em que você confia. O servidor processa a chave para conectar você ao Gemini. O áudio vai diretamente ao Google e a FolonIA não guarda gravações. Ela salva a transcrição no histórico e envia trechos ao Gemini para a revisão. Evite contar informações confidenciais, principalmente ao simular entrevistas.
@@ -74,9 +74,9 @@ A IA pode errar. A estimativa de nível e os comentários sobre pronúncia serve
 
 ### Comecei no PC. Posso continuar no celular?
 
-Sim, se a instalação tiver **Continuar com Google**. Entre com a mesma conta nos dois aparelhos. Encerre a aula no primeiro e use **Ajustes → Sincronizar** no segundo. O progresso acompanha você. Uma conversa ainda em andamento fica no aparelho em que começou.
+**Sim, tudo automático!** É só clicar em **Continuar com Google** com a mesma conta nos dois aparelhos. Seu perfil, histórico de aulas, vocabulário e exercícios vêm 100% da nuvem — e, se você marcou **Salvar chave na minha conta**, até a sua chave do Gemini acompanha você. Só encerre a aula em um aparelho antes de abrir no outro. Em computadores compartilhados, use **Sair**.
 
-Como visitante, seu progresso fica vinculado àquele navegador. Antes de limpar os dados do site, use **Ajustes → Exportar dados**. Se decidir entrar com Google depois, escolha **Copiar progresso de visitante** no aparelho original enquanto a conta estiver vazia.
+Se preferir usar como **visitante** (sem login), seu progresso fica salvo só naquele navegador. Antes de limpar os dados do site, use **Ajustes → Exportar dados**.
 
 <a id="rodar-no-pc"></a>
 
@@ -115,13 +115,13 @@ So I started building the English teacher I wished I had. Then I decided to open
 
 The name comes from my last name, **Foloni**, and **IA**, the Portuguese abbreviation for AI. The “i” gets to work two jobs. 😄
 
-[🎧 Try FolonIA on GitHub Pages](https://folonidev.github.io/folonia/) to hear all four voices and try a vocabulary question. No sign-up or API key required for the preview.
+[🚀 Open FolonIA live on GitHub Pages](https://folonidev.github.io/folonia/) — practice speaking English straight from your browser on desktop or mobile, with Google sign-in, cloud sync, four voice samples, mock interviews, vocabulary quizzes, and light/dark themes. No installation required.
 
 ### What do I need for a lesson?
 
-- **A Google account** to create your [Gemini API key in Google AI Studio](https://aistudio.google.com/apikey).
+- **A Google account** to sign in (keeping your progress in the cloud) and create your [Gemini API key in Google AI Studio](https://aistudio.google.com/apikey).
 - **A browser, an internet connection and a microphone** on your computer or phone. Headphones help prevent echo.
-- **The full app** for live lessons. [Run it on your computer](#run-locally).
+- **No install needed!** Just open [folonidev.github.io/folonia](https://folonidev.github.io/folonia/) and start speaking. *(Want to self-host or run locally? [See below](#run-locally).)*
 
 The interface and lesson feedback are in Brazilian Portuguese. You’ll practice speaking English. The labels below match what you’ll see on screen.
 
@@ -135,7 +135,7 @@ An API key is a code that lets FolonIA use Gemini through your Google project. *
 2. Paste the key into **Ajustes → Conectar Gemini** and select **Validar chave**.
 3. To try it out first, leave **Salvar chave na minha conta** unchecked. You can even preview the voices with **Ouvir voz** before entering a key.
 
-When sign-in is available, you can opt to save your encrypted key in Supabase Vault for use across devices. Replace or remove it under **Ajustes**. If you accidentally share it in a screenshot or a public repository, revoke it in AI Studio and create a new one. [Google’s API key guide](https://ai.google.dev/gemini-api/docs/api-key).
+With Google sign-in, you can opt to save your encrypted key in Supabase Vault for use across devices. Replace or remove it anytime under **Ajustes**. If you accidentally share it in a screenshot or a public repository, revoke it in AI Studio and create a new one. [Google’s API key guide](https://ai.google.dev/gemini-api/docs/api-key).
 
 > **A quick privacy note**  
 > Use an installation you trust. Its server processes your key to connect you to Gemini. Audio goes directly to Google. FolonIA keeps no audio recordings. It saves the transcript in your history and sends excerpts to Gemini for review. Leave out confidential details, especially during mock interviews.
@@ -165,9 +165,9 @@ AI can make mistakes. Use the level estimate and pronunciation feedback as study
 
 ### Can I start on my computer and continue on my phone?
 
-Yes, when **Continuar com Google** is available. Sign in with the same account on both devices. End your lesson on the first device and select **Ajustes → Sincronizar** on the second. Your progress comes with you. An ongoing call stays on the device where it started.
+**Yes, automatically!** Just select **Continuar com Google** with the same account on both devices. Your profile, lesson history, vocabulary and exercises load 100% from the cloud — and if you checked **Salvar chave na minha conta**, your Gemini key comes with you too. Just end your lesson on one device before switching to the other. Use **Sair** on shared computers.
 
-Guest progress is tied to your browser. Before clearing site data, select **Ajustes → Exportar dados**. If you decide to sign in later, choose **Copiar progresso de visitante** on the original device while your account is still empty.
+If you prefer **guest mode** (no sign-in), your progress stays in that browser only. Before clearing site data, select **Ajustes → Exportar dados**.
 
 <a id="run-locally"></a>
 
